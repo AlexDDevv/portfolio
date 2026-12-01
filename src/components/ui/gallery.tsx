@@ -5,6 +5,8 @@ import type { GalleryItem } from "@/types/project"
 /**
  * Galerie de captures. Chaque vignette ouvre l'image en grand dans un
  * popover natif : pas de JavaScript, fermeture par Échap ou clic extérieur.
+ * L'image tient dans l'écran sans défilement ; la page derrière est bloquée
+ * pendant l'ouverture (globals.css).
  */
 export function Gallery({
   items,
@@ -46,18 +48,23 @@ export function Gallery({
             <div
               id={id}
               popover="auto"
-              className="bg-ink/95 m-auto max-h-[94vh] w-[min(1400px,94vw)] overflow-auto rounded-xl p-0 backdrop:bg-black/70"
+              className="bg-ink m-auto w-fit max-w-[min(1400px,94vw)] overflow-hidden rounded-xl p-0 backdrop:bg-black/70"
             >
               <button
                 type="button"
                 popoverTarget={id}
                 popoverTargetAction="hide"
                 aria-label={t.close}
-                className="bg-surface border-line-strong text-cream hover:border-line-hover sticky top-3 float-right mr-3 grid size-9 cursor-pointer place-items-center rounded-full border text-xl leading-none"
+                className="bg-surface border-line-strong text-cream hover:border-line-hover absolute top-3 right-3 grid size-9 cursor-pointer place-items-center rounded-full border text-xl leading-none"
               >
                 ×
               </button>
-              <Image src={item.image} alt={alt} sizes="94vw" className="h-auto w-full" />
+              <Image
+                src={item.image}
+                alt={alt}
+                sizes="94vw"
+                className="block h-auto max-h-[94vh] w-auto max-w-full"
+              />
             </div>
           </li>
         )

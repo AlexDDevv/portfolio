@@ -138,6 +138,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Agrandissement d'une capture (popover de la galerie) : la page derrière ne défile plus. */
+html:has(:popover-open) {
+  overflow: hidden;
+}
+
 body {
   background: var(--color-ink);
   color: var(--color-cream);
