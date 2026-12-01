@@ -1,12 +1,15 @@
-import activity from "@/assets/projets/nuit-d-encre/activity.png"
 import admin from "@/assets/projets/nuit-d-encre/admin.png"
-import authorDetails from "@/assets/projets/nuit-d-encre/authorDetails.png"
-import bookDetails from "@/assets/projets/nuit-d-encre/bookDetails.png"
-import books from "@/assets/projets/nuit-d-encre/books.png"
-import profil1 from "@/assets/projets/nuit-d-encre/profil_1.png"
-import profil2 from "@/assets/projets/nuit-d-encre/profil_2.png"
-import profil3 from "@/assets/projets/nuit-d-encre/profil_3.png"
-import userLibrary from "@/assets/projets/nuit-d-encre/userLibrary.png"
+import bibliotheque from "@/assets/projets/nuit-d-encre/bibliotheque.png"
+import classement from "@/assets/projets/nuit-d-encre/classement.png"
+import carnetLecteur from "@/assets/projets/nuit-d-encre/carnet-lecteur.png"
+import defi from "@/assets/projets/nuit-d-encre/defi.png"
+import ficheLivre from "@/assets/projets/nuit-d-encre/fiche-livre.png"
+import fil from "@/assets/projets/nuit-d-encre/fil.png"
+import maLecture from "@/assets/projets/nuit-d-encre/ma-lecture.png"
+import noterMaPage from "@/assets/projets/nuit-d-encre/noter-ma-page.png"
+import progression from "@/assets/projets/nuit-d-encre/progression.png"
+import recherche from "@/assets/projets/nuit-d-encre/recherche.png"
+import spoiler from "@/assets/projets/nuit-d-encre/spoiler.png"
 import type { Project } from "@/types/project"
 
 /** Source de vérité : CONTEXT.md et la roadmap du dépôt Nuit d'Encre. */
@@ -115,47 +118,74 @@ export const nuitDEncre: Project = {
       ],
       gallery: [
         {
-          image: books,
-          caption: "Fig. 1 : Recherche de livres",
+          image: recherche,
+          caption: "Fig. 1 : Recherche hybride",
           description:
-            "Page catalogue avec recherche hybride combinant base interne, Google Books API et Open Library, avec complétion progressive des fiches importées.",
+            "Un livre absent du catalogue : les résultats viennent de Google Books et d'Open Library, prêts à être importés.",
         },
         {
-          image: bookDetails,
+          image: ficheLivre,
           caption: "Fig. 2 : Fiche d'un livre",
           description:
-            "Détail d'un ouvrage : notes moyennes calculées côté serveur, critiques (une par utilisateur, bonus XP si détaillée), recommandations et votes.",
+            "Note moyenne calculée côté serveur, nombre de critiques et de recommandations, statut de lecture et date de fin.",
         },
         {
-          image: authorDetails,
-          caption: "Fig. 3 : Fiche auteur",
+          image: spoiler,
+          caption: "Fig. 3 : Critique avec spoiler",
+          description: "Un passage entouré de ||…|| est flouté et se dévoile au clic.",
+        },
+        {
+          image: bibliotheque,
+          caption: "Fig. 4 : Bibliothèque",
           description:
-            "Présentation et bibliographie de l'auteur, alimentée automatiquement lors de l'import d'un livre.",
+            "Statuts de lecture (dont « abandonné »), jauge de pages sur les livres en cours, date de fin modifiable et accès direct à « Noter ma page ».",
         },
         {
-          image: userLibrary,
-          caption: "Fig. 4 : Bibliothèque personnelle",
+          image: maLecture,
+          caption: "Fig. 5 : Ma lecture",
           description:
-            "Suivi de lecture par statut ('Vos rayons'), avec filtres par format, langue et statut.",
+            "Le bloc de la fiche livre : progression, journal par lecture, relecture numérotée et notes partagées une à une.",
         },
         {
-          image: profil1,
-          caption: "Fig. 5 : Profil utilisateur",
-          description: "Page profil : statistiques de lecture, progression XP, badges débloqués.",
-        },
-        { image: profil2, caption: "Fig. 6 : Profil utilisateur" },
-        { image: profil3, caption: "Fig. 7 : Profil utilisateur" },
-        {
-          image: activity,
-          caption: "Fig. 8 : Fil d'activité social",
+          image: noterMaPage,
+          caption: "Fig. 6 : Noter ma page",
           description:
-            "Activité des lecteurs suivis : abonnements, critiques publiées, recommandations.",
+            "Saisie rapide d'une séance : page atteinte, jour de lecture et note facultative. Seules les séances d'aujourd'hui et d'hier rapportent de l'XP.",
+        },
+        {
+          image: carnetLecteur,
+          caption: "Fig. 7 : Carnet d'un autre lecteur",
+          description:
+            "Lecture seule, ouverte depuis le fil : seules les notes que le lecteur a choisi de partager apparaissent.",
+        },
+        {
+          image: fil,
+          caption: "Fig. 8 : Fil d'activité",
+          description:
+            "Abonnements ou communauté, filtres par type d'action, séries de lecture et notes partagées.",
+        },
+        {
+          image: classement,
+          caption: "Fig. 9 : Classement",
+          description:
+            "XP gagnée ce mois-ci, podium et places suivantes, parmi tous les lecteurs ou ses abonnements.",
+        },
+        {
+          image: defi,
+          caption: "Fig. 10 : Défi de lecture annuel",
+          description:
+            "Objectif de l'année, livres lus datés dans l'année et XP versée une seule fois à l'arrivée.",
+        },
+        {
+          image: progression,
+          caption: "Fig. 11 : Progression",
+          description: "Niveau, titre actuel et échelle des dix titres débloqués par l'XP.",
         },
         {
           image: admin,
-          caption: "Fig. 9 : Panel admin",
+          caption: "Fig. 12 : Administration",
           description:
-            "Back-office : 7 onglets (utilisateurs, livres, auteurs, catégories, critiques, bannières) et dashboard analytique.",
+            "Tableau de bord et gestion des utilisateurs, livres, auteurs, catégories, critiques et bannières.",
         },
       ],
     },
@@ -234,46 +264,74 @@ export const nuitDEncre: Project = {
       ],
       gallery: [
         {
-          image: books,
-          caption: "Fig. 1: Book search",
+          image: recherche,
+          caption: "Fig. 1: Hybrid search",
           description:
-            "Catalog page with hybrid search combining the internal database, Google Books API and Open Library, with progressive completion of imported book pages.",
+            "A book missing from the catalog: results come from Google Books and Open Library, ready to import.",
         },
         {
-          image: bookDetails,
+          image: ficheLivre,
           caption: "Fig. 2: Book page",
           description:
-            "Book detail: server-computed average ratings, reviews (one per user, XP bonus for detailed ones), recommendations and votes.",
+            "Server-computed average rating, review and recommendation counts, reading status and finish date.",
         },
         {
-          image: authorDetails,
-          caption: "Fig. 3: Author page",
+          image: spoiler,
+          caption: "Fig. 3: Review with a spoiler",
+          description: "A passage wrapped in ||…|| is blurred and revealed on click.",
+        },
+        {
+          image: bibliotheque,
+          caption: "Fig. 4: Library",
           description:
-            "Author presentation and bibliography, populated automatically when a book is imported.",
+            "Reading statuses (including “did not finish”), page progress on current reads, editable finish date and direct access to “Log my page”.",
         },
         {
-          image: userLibrary,
-          caption: "Fig. 4: Personal library",
+          image: maLecture,
+          caption: "Fig. 5: My reading",
           description:
-            "Reading tracking by status ('Your shelves'), with filters by format, language and status.",
+            "The book page block: progress, journal per read, numbered reread and notes shared one at a time.",
         },
         {
-          image: profil1,
-          caption: "Fig. 5: User profile",
-          description: "Profile page: reading statistics, XP progression, unlocked badges.",
+          image: noterMaPage,
+          caption: "Fig. 6: Log my page",
+          description:
+            "Quick session entry: page reached, reading day and optional note. Only sessions dated today or yesterday earn XP.",
         },
-        { image: profil2, caption: "Fig. 6: User profile" },
-        { image: profil3, caption: "Fig. 7: User profile" },
         {
-          image: activity,
-          caption: "Fig. 8: Social activity feed",
-          description: "Activity of followed readers: follows, published reviews, recommendations.",
+          image: carnetLecteur,
+          caption: "Fig. 7: Another reader's journal",
+          description:
+            "Read-only, opened from the feed: only the notes the reader chose to share are shown.",
+        },
+        {
+          image: fil,
+          caption: "Fig. 8: Activity feed",
+          description:
+            "Following or community, filters by action type, reading streaks and shared notes.",
+        },
+        {
+          image: classement,
+          caption: "Fig. 9: Leaderboard",
+          description:
+            "XP earned this month, podium and following ranks, among all readers or the ones you follow.",
+        },
+        {
+          image: defi,
+          caption: "Fig. 10: Yearly reading challenge",
+          description:
+            "The year's goal, books finished and dated this year, and XP granted once on completion.",
+        },
+        {
+          image: progression,
+          caption: "Fig. 11: Progression",
+          description: "Level, current title and the ladder of ten titles unlocked through XP.",
         },
         {
           image: admin,
-          caption: "Fig. 9: Admin panel",
+          caption: "Fig. 12: Administration",
           description:
-            "Back office: 7 tabs (users, books, authors, categories, reviews, banners) and an analytics dashboard.",
+            "Dashboard and management of users, books, authors, categories, reviews and banners.",
         },
       ],
     },
