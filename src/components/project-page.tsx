@@ -14,7 +14,7 @@ import { buildProjectStructuredData } from "@/lib/structured-data"
 import type { Project } from "@/types/project"
 
 /**
- * Étude de cas : Contexte / Problème / Ce que j'ai fait / Résultat / Stack / Liens.
+ * Étude de cas : Contexte / Problème / Ce que j'ai fait / Difficultés / Résultat / Stack / Liens.
  */
 export function ProjectPage({ project, lang }: { project: Project; lang: Lang }) {
   const t = ui[lang]
@@ -46,21 +46,21 @@ export function ProjectPage({ project, lang }: { project: Project; lang: Lang })
           {c.technical.length > 0 ? (
             <div className="grid gap-5">
               <h3 className="text-[19px] font-semibold">{t.technical}</h3>
-              <dl className="grid gap-5">
-                {c.technical.map((entry) => (
-                  <div key={entry.label} className="border-line-strong grid gap-2 border-l-2 pl-5">
-                    <dt className="text-accent font-mono text-[13px] tracking-[0.04em]">
-                      {entry.label}
-                    </dt>
-                    <dd className="text-muted text-[15px] leading-[1.7]">{entry.value}</dd>
-                  </div>
-                ))}
-              </dl>
+              <LabelledList entries={c.technical} />
             </div>
           ) : null}
         </div>
       ),
     },
+    ...(c.difficulties && c.difficulties.length > 0
+      ? [
+          {
+            id: "difficultes",
+            title: t.difficulties,
+            content: <LabelledList entries={c.difficulties} />,
+          },
+        ]
+      : []),
     { id: "resultat", title: t.result, content: <Paragraphs items={c.result} /> },
     {
       id: "stack",
@@ -172,5 +172,18 @@ function Paragraphs({ items }: { items: string[] }) {
         </p>
       ))}
     </div>
+  )
+}
+
+function LabelledList({ entries }: { entries: { label: string; value: string }[] }) {
+  return (
+    <dl className="grid gap-5">
+      {entries.map((entry) => (
+        <div key={entry.label} className="border-line-strong grid gap-2 border-l-2 pl-5">
+          <dt className="text-accent font-mono text-[13px] tracking-[0.04em]">{entry.label}</dt>
+          <dd className="text-muted text-[15px] leading-[1.7]">{entry.value}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }

@@ -24,6 +24,8 @@ export type ProjectContent = {
   work: string[]
   /** Détail des choix techniques, par domaine. Vide = bloc masqué. */
   technical: { label: string; value: string }[]
+  /** Obstacles rencontrés en route et leur correctif. Absent ou vide = bloc masqué. */
+  difficulties?: { label: string; value: string }[]
   result: string[]
   gallery: GalleryItem[]
   /** Ce que le projet démontre : affiché sur la carte de l'accueil. */
