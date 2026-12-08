@@ -104,7 +104,7 @@ export function ProjectPage({ project, lang }: ProjectPageProps) {
             <Container
               className={cn(
                 "grid gap-x-12 gap-y-14 py-20 sm:py-24",
-                project.cover && "lg:grid-cols-2 lg:items-center"
+                project.cover && "lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center"
               )}
             >
               <div className="grid content-start gap-6">

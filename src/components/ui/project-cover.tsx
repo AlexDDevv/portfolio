@@ -3,7 +3,7 @@ import { ebGaramond } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
 import type { ProjectCoverProps } from "@/types"
 
-/** Place de chaque écran dans l'éventail, en % de la boîte (440 × 480 au plus). */
+/** Place de chaque écran dans l'éventail, en % de la boîte (400 × 436 au plus). */
 const positions = [
   "left-0 top-[14%] w-[40%] -rotate-[8deg]",
   "left-[60%] top-[14%] w-[40%] rotate-[8deg]",
@@ -21,9 +21,9 @@ export function ProjectCover({ screens, alts, caption }: ProjectCoverProps) {
     <figure className="relative grid">
       <div
         aria-hidden
-        className="cover-stage absolute top-[10%] -right-[100vw] bottom-0 left-[12%] rounded-l-3xl"
+        className="cover-stage absolute top-[10%] -right-[100vw] bottom-0 left-[18%] rounded-l-3xl"
       />
-      <div className="relative mx-auto aspect-[44/48] w-[92%] max-w-[440px]">
+      <div className="relative mx-auto aspect-[44/48] w-[92%] max-w-[400px]">
         {screens.map((screen, i) => (
           <Image
             key={i}
@@ -38,7 +38,7 @@ export function ProjectCover({ screens, alts, caption }: ProjectCoverProps) {
       <figcaption
         className={cn(
           ebGaramond.className,
-          "cover-caption relative py-6 pl-[12%] text-center text-lg text-balance italic sm:text-xl"
+          "cover-caption relative py-6 pl-[18%] text-center text-lg text-balance italic sm:text-xl"
         )}
       >
         {caption}
