@@ -34,7 +34,12 @@ export type ProjectContent = {
   gallery: GalleryItem[]
   /** Ce que le projet démontre : affiché sur la carte de l'accueil. */
   highlights?: string[]
+  /** Description de la couverture, si le projet en a une. */
+  coverAlt?: string
 }
+
+/** Police du titre de l'étude de cas, empruntée au projet. Absente = police du site. */
+export type ProjectTitleFont = "garamond"
 
 export type Project = {
   slug: string
@@ -47,6 +52,9 @@ export type Project = {
   /** Liens Code / Démo : une chaîne vide masque le lien. */
   repo?: string
   demo?: string
+  /** Capture en tête de l'étude de cas, sous le résumé. */
+  cover?: StaticImageData
+  titleFont?: ProjectTitleFont
   content: Record<Lang, ProjectContent>
 }
 

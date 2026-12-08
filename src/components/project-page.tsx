@@ -1,8 +1,12 @@
+import { EB_Garamond } from "next/font/google"
+import Image from "next/image"
 import type { ReactNode } from "react"
 import { PageShell } from "@/components/page-shell"
 import { ProjectCard } from "@/components/project-card"
 import { StructuredData } from "@/components/structured-data"
+import { ArrowList } from "@/components/ui/arrow-list"
 import { TagList } from "@/components/ui/card"
+import { cardShell } from "@/components/ui/card-shell"
 import { Gallery } from "@/components/ui/gallery"
 import { ProjectLinks } from "@/components/ui/project-links"
 import { CardGrid, Container, Eyebrow } from "@/components/ui/section"
@@ -11,8 +15,28 @@ import { paths, ui } from "@/content/i18n"
 import { projects } from "@/content/projects"
 import { buildProjectStructuredData } from "@/lib/structured-data"
 import { cn } from "@/lib/utils"
-import { ArrowList } from "@/components/ui/arrow-list"
-import type { LabelledListProps, ParagraphsProps, ProjectPageProps } from "@/types"
+import type {
+  LabelledListProps,
+  ParagraphsProps,
+  ProjectPageProps,
+  ProjectTitleFont,
+} from "@/types"
+
+/**
+ * Clin d'œil : le titre d'une étude de cas peut reprendre la police du projet
+ * (EB Garamond pour Nuit d'Encre). Chargée sans préchargement : seules les
+ * pages qui l'emploient la téléchargent.
+ */
+const ebGaramond = EB_Garamond({
+  subsets: ["latin"],
+  weight: "500",
+  display: "swap",
+  preload: false,
+})
+
+const titleFonts: Record<ProjectTitleFont, string> = {
+  garamond: cn(ebGaramond.className, "font-medium tracking-[-0.01em]"),
+}
 
 /**
  * Étude de cas : Contexte / Problème / Ce que j'ai fait / Difficultés / Résultat / Stack / Liens.
@@ -91,7 +115,13 @@ export function ProjectPage({ project, lang }: ProjectPageProps) {
           <header>
             <Container className="grid gap-6 py-20 sm:py-24">
               <Eyebrow>{t.caseStudy}</Eyebrow>
-              <h1 id="project-title" className="heading-display">
+              <h1
+                id="project-title"
+                className={cn(
+                  "heading-display",
+                  project.titleFont && titleFonts[project.titleFont]
+                )}
+              >
                 {c.title}
               </h1>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -100,6 +130,15 @@ export function ProjectPage({ project, lang }: ProjectPageProps) {
               </div>
               <p className="text-lead max-w-[44ch] text-pretty">{c.summary}</p>
               <ProjectLinks repo={project.repo} demo={project.demo} lang={lang} />
+              {project.cover ? (
+                <Image
+                  src={project.cover}
+                  alt={c.coverAlt ?? ""}
+                  priority
+                  sizes="(max-width: 1080px) 100vw, 1032px"
+                  className={cn(cardShell, "mt-6 h-auto w-full")}
+                />
+              ) : null}
             </Container>
           </header>
 
