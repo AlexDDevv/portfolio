@@ -1,10 +1,10 @@
-import type { ReactNode } from "react"
 import { Logo } from "@/components/ui/logo"
 import { Container, Eyebrow } from "@/components/ui/section"
 import { TextLink } from "@/components/ui/text-link"
 import { paths, ui, type Lang } from "@/content/i18n"
 import { cvPaths } from "@/content/profile"
 import { site, socialLinks } from "@/lib/site"
+import type { FooterColumnProps, OptionalLangProps } from "@/types"
 
 const heading = {
   fr: { site: "Le site", elsewhere: "Ailleurs" },
@@ -12,7 +12,7 @@ const heading = {
 } satisfies Record<Lang, unknown>
 
 /** Colonne de liens avec son intitulé, reliée par `aria-labelledby`. */
-function Column({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Column({ id, title, children }: FooterColumnProps) {
   return (
     <nav aria-labelledby={id} className="grid content-start gap-3">
       <Eyebrow id={id}>{title}</Eyebrow>
@@ -27,7 +27,7 @@ function Column({ id, title, children }: { id: string; title: string; children: 
  * Pied de page en colonnes : identité, pages du site, réseaux. Une colonne en
  * mobile, deux en tablette, trois en desktop.
  */
-export function SiteFooter({ lang = "fr" }: { lang?: Lang }) {
+export function SiteFooter({ lang = "fr" }: OptionalLangProps) {
   const t = ui[lang]
   return (
     <footer className="border-line bg-ink-alt border-t">

@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next"
 import { articles } from "@/content/articles"
-import { htmlLang, paths, type Alternates } from "@/content/i18n"
+import { htmlLang, paths } from "@/content/i18n"
 import { profileUpdatedAt } from "@/content/profile"
 import { projects } from "@/content/projects"
 import { legal } from "@/lib/legal"
 import { site } from "@/lib/site"
+import type { Alternates } from "@/types"
 
 /**
  * Une entrée par langue, chacune déclarant son équivalent dans l'autre langue.

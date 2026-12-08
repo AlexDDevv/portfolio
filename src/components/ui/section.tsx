@@ -1,22 +1,13 @@
-import type { ReactNode } from "react"
 import { cn } from "@/lib/utils"
+import type { CardGridProps, ContentProps, EyebrowProps, SectionProps } from "@/types"
 
 /** Conteneur centré partagé par toutes les sections (max-width 1080px de la maquette). */
-export function Container({ children, className }: { children: ReactNode; className?: string }) {
+export function Container({ children, className }: ContentProps) {
   return <div className={cn("mx-auto w-full max-w-[1080px] px-6", className)}>{children}</div>
 }
 
 /** Surtitre en petites capitales monospace : numéro de section, intitulé de colonne, libellé de carte. */
-export function Eyebrow({
-  children,
-  as: Tag = "p",
-  id,
-}: {
-  children: ReactNode
-  /** `span` dans un contenu en ligne (lien, bouton). */
-  as?: "p" | "span"
-  id?: string
-}) {
+export function Eyebrow({ children, as: Tag = "p", id }: EyebrowProps) {
   return (
     <Tag id={id} className="text-faint tracking-label font-mono text-xs uppercase">
       {children}
@@ -25,7 +16,7 @@ export function Eyebrow({
 }
 
 /** Paragraphe de corps de carte, à la taille et l'interlignage de la maquette. */
-export function Body({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function Body({ children, className = "" }: ContentProps) {
   return <p className={cn("text-muted text-body leading-[1.65]", className)}>{children}</p>
 }
 
@@ -34,15 +25,7 @@ export function Body({ children, className = "" }: { children: ReactNode; classN
  * puis `columns` au-delà. Rendue en liste pour que les lecteurs d'écran
  * annoncent le nombre d'éléments.
  */
-export function CardGrid({
-  children,
-  columns = 3,
-  className,
-}: {
-  children: ReactNode
-  columns?: 2 | 3 | 4
-  className?: string
-}) {
+export function CardGrid({ children, columns = 3, className }: CardGridProps) {
   const wide = {
     2: "sm:grid-cols-2",
     3: "sm:grid-cols-2 lg:grid-cols-3",
@@ -53,18 +36,6 @@ export function CardGrid({
       {children}
     </ul>
   )
-}
-
-type SectionProps = {
-  /** Sert d'ancre de navigation et de préfixe à l'id du titre. */
-  id: string
-  eyebrow: string
-  title: string
-  /** Paragraphe d'introduction optionnel, sous le titre. */
-  intro?: string
-  children: ReactNode
-  /** Fond légèrement plus clair, alterné d'une section à l'autre. */
-  alt?: boolean
 }
 
 /**

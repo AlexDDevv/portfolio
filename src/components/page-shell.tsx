@@ -1,20 +1,10 @@
-import type { ReactNode } from "react"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import { ui, type Alternates, type Lang } from "@/content/i18n"
+import { ui } from "@/content/i18n"
+import type { PageShellProps } from "@/types"
 
 /** Cadre commun des pages : lien d'évitement, en-tête, contenu principal et pied de page. */
-export function PageShell({
-  lang = "fr",
-  alternates,
-  contactHref,
-  children,
-}: {
-  lang?: Lang
-  alternates?: Alternates
-  contactHref?: string
-  children: ReactNode
-}) {
+export function PageShell({ lang = "fr", alternates, contactHref, children }: PageShellProps) {
   return (
     <>
       <a

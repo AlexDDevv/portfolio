@@ -7,14 +7,13 @@ import { paths, type Lang } from "@/content/i18n"
 import { getProject, projects } from "@/content/projects"
 import { pageMetadata } from "@/lib/metadata"
 import { renderOgImage } from "@/lib/og"
+import type { SlugParams } from "@/types"
 
 /*
  * Fabriques des routes dynamiques, une par type de page : les fichiers de
  * app/(fr) et app/(en) ne diffèrent que par la langue. `dynamicParams` reste
  * écrit dans chaque fichier, Next le lisant sans exécuter le module.
  */
-
-type SlugParams = { params: Promise<{ slug: string }> }
 
 const caseStudyLabel = { fr: "Étude de cas", en: "Case study" } satisfies Record<Lang, string>
 

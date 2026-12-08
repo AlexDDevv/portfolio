@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image"
+import type { ReactNode } from "react"
 import type { Lang } from "@/content/i18n"
 
 /** Statut affiché en badge. Absent = pas de badge (ex. un poste salarié). */
@@ -10,6 +11,9 @@ export type GalleryItem = {
   caption: string
   description?: string
 }
+
+/** Ligne intitulé / texte : choix techniques, difficultés. */
+export type LabelledEntry = { label: string; value: string }
 
 /** Contenu rédigé d'une étude de cas, dans une langue. */
 export type ProjectContent = {
@@ -23,9 +27,9 @@ export type ProjectContent = {
   /** Ce que j'ai fait, en liste à puces. */
   work: string[]
   /** Détail des choix techniques, par domaine. Vide = bloc masqué. */
-  technical: { label: string; value: string }[]
+  technical: LabelledEntry[]
   /** Obstacles rencontrés en route et leur correctif. Absent ou vide = bloc masqué. */
-  difficulties?: { label: string; value: string }[]
+  difficulties?: LabelledEntry[]
   result: string[]
   gallery: GalleryItem[]
   /** Ce que le projet démontre : affiché sur la carte de l'accueil. */
@@ -45,3 +49,31 @@ export type Project = {
   demo?: string
   content: Record<Lang, ProjectContent>
 }
+
+export type ProjectPageProps = { project: Project; lang: Lang }
+
+export type ProjectCardProps = {
+  project: Project
+  lang: Lang
+  /** Contenu additionnel entre le résumé et la stack. */
+  children?: ReactNode
+}
+
+export type ProjectLinksProps = {
+  repo?: string
+  demo?: string
+  lang: Lang
+  className?: string
+}
+
+export type StatusBadgeProps = { status: ProjectStatus; lang: Lang }
+
+export type GalleryProps = {
+  items: GalleryItem[]
+  lang: Lang
+  idPrefix: string
+}
+
+export type ParagraphsProps = { items: string[] }
+
+export type LabelledListProps = { entries: LabelledEntry[] }

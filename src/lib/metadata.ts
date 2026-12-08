@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
-import { htmlLang, ogLocale, type Alternates, type Lang } from "@/content/i18n"
+import { htmlLang, ogLocale } from "@/content/i18n"
 import { site } from "@/lib/site"
+import type { PageMetadataInput } from "@/types"
 
 /** Réglages communs aux deux root layouts. */
 export const baseMetadata: Metadata = {
@@ -40,16 +41,7 @@ export function pageMetadata({
   type = "website",
   absoluteTitle = false,
   keywords,
-}: {
-  lang: Lang
-  title: string
-  description: string
-  alternates: Alternates
-  type?: "website" | "article"
-  /** Titre affiché tel quel, sans le suffixe « | Alexis Delporte » (accueil). */
-  absoluteTitle?: boolean
-  keywords?: string[]
-}): Metadata {
+}: PageMetadataInput): Metadata {
   const path = alternates[lang]
   const fullTitle = absoluteTitle ? title : `${title} | ${site.name}`
   return {

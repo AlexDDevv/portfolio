@@ -1,12 +1,11 @@
-import type { ReactNode } from "react"
 import { CardCta, TagList } from "@/components/ui/card"
 import { ProjectLinks } from "@/components/ui/project-links"
 import { Body } from "@/components/ui/section"
 import { StatusBadge } from "@/components/ui/status-badge"
-import { paths, ui, type Lang } from "@/content/i18n"
-import type { Project } from "@/types/project"
+import { paths, ui } from "@/content/i18n"
 import { cn } from "@/lib/utils"
 import { interactiveCardShell, stretchedLink } from "@/components/ui/card-shell"
+import type { ProjectCardProps } from "@/types"
 
 /**
  * Carte d'une étude de cas, partagée par l'accueil et les pages projet.
@@ -14,16 +13,7 @@ import { interactiveCardShell, stretchedLink } from "@/components/ui/card-shell"
  * au-dessus du lien étiré. La ligne de liens est poussée en bas (`mt-auto`) pour
  * rester alignée entre des cartes de hauteurs de contenu différentes.
  */
-export function ProjectCard({
-  project,
-  lang,
-  children,
-}: {
-  project: Project
-  lang: Lang
-  /** Contenu additionnel entre le résumé et la stack. */
-  children?: ReactNode
-}) {
+export function ProjectCard({ project, lang, children }: ProjectCardProps) {
   const t = ui[lang]
   const content = project.content[lang]
   const href = paths.project(lang, project.slug)

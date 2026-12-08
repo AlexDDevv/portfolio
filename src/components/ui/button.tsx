@@ -1,10 +1,8 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react"
-import { ui, type Lang } from "@/content/i18n"
+import { ui } from "@/content/i18n"
 import { cn } from "@/lib/utils"
+import type { ButtonLinkProps, ButtonVariant } from "@/types"
 
-type Variant = "primary" | "outline" | "pill"
-
-const variants: Record<Variant, string> = {
+const variants: Record<ButtonVariant, string> = {
   /** CTA principal : ambre plein. */
   primary: "bg-amber text-on-amber hover:bg-amber-light rounded-lg px-6 py-4 font-semibold",
   /** CTA secondaire : bordure neutre sur le fond de la page. */
@@ -14,19 +12,6 @@ const variants: Record<Variant, string> = {
 }
 
 const base = "inline-block text-center text-base transition-colors"
-
-type ButtonLinkProps = {
-  href: string
-  variant?: Variant
-  children: ReactNode
-  className?: string
-  /** Ouvre dans un nouvel onglet, avec `rel` sécurisé et la mention lue par les lecteurs d'écran. */
-  external?: boolean
-  /** Flèche décorative « → ». */
-  arrow?: boolean
-  /** Langue de la mention « nouvel onglet » lue par les lecteurs d'écran. */
-  lang?: Lang
-} & Omit<ComponentPropsWithoutRef<"a">, "href" | "className" | "lang">
 
 /** Bouton d'action rendu en lien : ancre interne ou URL externe. */
 export function ButtonLink({

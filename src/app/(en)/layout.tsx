@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { RootHtml } from "@/components/root-html"
 import { baseMetadata } from "@/lib/metadata"
+import type { ChildrenProps } from "@/types"
 
 export { viewport } from "@/lib/metadata"
 
@@ -11,6 +12,6 @@ export const metadata: Metadata = {
     "Alexis Delporte, full-stack developer (React, TypeScript, NestJS) based near Lyon, France.",
 }
 
-export default function EnLayout({ children }: { children: React.ReactNode }) {
+export default function EnLayout({ children }: ChildrenProps) {
   return <RootHtml lang="en">{children}</RootHtml>
 }

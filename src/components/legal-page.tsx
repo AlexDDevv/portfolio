@@ -1,13 +1,13 @@
-import type { ReactNode } from "react"
 import { SiteFooter } from "@/components/site-footer"
 import { LangSwitcher } from "@/components/ui/lang-switcher"
 import { Container } from "@/components/ui/section"
 import { BackLink, TextLink } from "@/components/ui/text-link"
-import { htmlLang, paths, type Lang } from "@/content/i18n"
+import { htmlLang, paths } from "@/content/i18n"
 import { host, legal } from "@/lib/legal"
 import { site } from "@/lib/site"
+import type { LangProps, LegalArticleProps, LegalRowProps } from "@/types"
 
-function Article({ title, children }: { title: string; children: ReactNode }) {
+function Article({ title, children }: LegalArticleProps) {
   return (
     <section className="border-line-strong grid gap-3 border-t pt-7">
       <h2 className="text-heading-sm font-semibold">{title}</h2>
@@ -16,7 +16,7 @@ function Article({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-function Row({ label, children, lang }: { label: string; children: ReactNode; lang: Lang }) {
+function Row({ label, children, lang }: LegalRowProps) {
   return (
     <p>
       <span className="text-subtle">
@@ -34,7 +34,7 @@ const email = <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink>
  * Mentions légales et politique de confidentialité. La version anglaise est une
  * traduction de courtoisie : la version française fait foi.
  */
-export function LegalPage({ lang }: { lang: Lang }) {
+export function LegalPage({ lang }: LangProps) {
   const fr = lang === "fr"
   const updatedAt = new Date(legal.updatedAt).toLocaleDateString(htmlLang[lang], {
     day: "numeric",

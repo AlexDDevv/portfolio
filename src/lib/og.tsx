@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og"
+import type { OgImageInput } from "@/types"
 
 export const ogSize = { width: 1200, height: 630 }
 
@@ -6,17 +7,7 @@ export const ogSize = { width: 1200, height: 630 }
  * Image Open Graph aux couleurs du site : surtitre, titre, sous-titre et pied.
  * Partagée par l'accueil, les études de cas et les articles.
  */
-export function renderOgImage({
-  kicker,
-  title,
-  subtitle,
-  footer,
-}: {
-  kicker: string
-  title: string
-  subtitle: string
-  footer: string
-}) {
+export function renderOgImage({ kicker, title, subtitle, footer }: OgImageInput) {
   return new ImageResponse(
     <div
       style={{

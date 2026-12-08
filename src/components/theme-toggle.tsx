@@ -1,9 +1,10 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ui, type Lang } from "@/content/i18n"
-import { THEME_KEY, type Theme } from "@/lib/theme"
+import { ui } from "@/content/i18n"
+import { THEME_KEY } from "@/lib/theme"
 import { cn } from "@/lib/utils"
+import type { IconProps, OptionalLangProps, Theme } from "@/types"
 
 /** Lit le thème effectivement appliqué : choix explicite, sinon préférence système. */
 function readTheme(): Theme {
@@ -12,7 +13,7 @@ function readTheme(): Theme {
   return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"
 }
 
-export function ThemeToggle({ lang = "fr" }: { lang?: Lang }) {
+export function ThemeToggle({ lang = "fr" }: OptionalLangProps) {
   // `null` tant que le composant n'est pas monté : le rendu serveur ne connaît
   // pas le thème, afficher une icône arbitraire provoquerait un saut visuel.
   const [theme, setTheme] = useState<Theme | null>(null)
@@ -58,7 +59,7 @@ export function ThemeToggle({ lang = "fr" }: { lang?: Lang }) {
   )
 }
 
-function SunIcon({ className = "" }: { className?: string }) {
+function SunIcon({ className = "" }: IconProps) {
   return (
     <svg
       aria-hidden
@@ -75,7 +76,7 @@ function SunIcon({ className = "" }: { className?: string }) {
   )
 }
 
-function MoonIcon({ className = "" }: { className?: string }) {
+function MoonIcon({ className = "" }: IconProps) {
   return (
     <svg
       aria-hidden

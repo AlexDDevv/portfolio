@@ -1,9 +1,9 @@
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google"
-import type { ReactNode } from "react"
-import { htmlLang, type Lang } from "@/content/i18n"
+import { htmlLang } from "@/content/i18n"
 import { themeInitScript } from "@/lib/theme"
 import "@/app/globals.css"
 import { cn } from "@/lib/utils"
+import type { RootHtmlProps } from "@/types"
 
 const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
@@ -23,7 +23,7 @@ const plexMono = IBM_Plex_Mono({
  * Document HTML partagé par les deux root layouts (FR et EN). Chaque langue a
  * son propre root layout pour que `<html lang>` soit juste dès le rendu serveur.
  */
-export function RootHtml({ lang, children }: { lang: Lang; children: ReactNode }) {
+export function RootHtml({ lang, children }: RootHtmlProps) {
   return (
     <html
       lang={htmlLang[lang]}

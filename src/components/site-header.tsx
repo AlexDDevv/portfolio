@@ -3,20 +3,11 @@ import { ButtonLink } from "@/components/ui/button"
 import { LangSwitcher } from "@/components/ui/lang-switcher"
 import { Logo } from "@/components/ui/logo"
 import { Container } from "@/components/ui/section"
-import { paths, ui, type Alternates, type Lang } from "@/content/i18n"
+import { paths, ui } from "@/content/i18n"
 import { navLinks, site } from "@/lib/site"
+import type { SiteHeaderProps } from "@/types"
 
-export function SiteHeader({
-  lang = "fr",
-  alternates,
-  contactHref,
-}: {
-  lang?: Lang
-  /** Équivalents FR / EN de la page : affiche le sélecteur de langue. */
-  alternates?: Alternates
-  /** Cible du bouton Contact : par défaut, la section Contact de l'accueil. */
-  contactHref?: string
-}) {
+export function SiteHeader({ lang = "fr", alternates, contactHref }: SiteHeaderProps) {
   const t = ui[lang]
   const home = paths.home[lang]
   const contact = contactHref ?? `${home}#contact`

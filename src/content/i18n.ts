@@ -17,7 +17,6 @@ export const paths = {
 }
 
 /** Équivalent d'une page dans chaque langue, pour les hreflang et le sélecteur FR · EN. */
-export type Alternates = Record<Lang, string>
 
 export const ui = {
   fr: {

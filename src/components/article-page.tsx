@@ -3,17 +3,25 @@ import { PageShell } from "@/components/page-shell"
 import { StructuredData } from "@/components/structured-data"
 import { Body, Container, Eyebrow } from "@/components/ui/section"
 import { BackLink, TextLink } from "@/components/ui/text-link"
-import { articles, articlesIndex, type Article, type ArticleBlock } from "@/content/articles"
-import { htmlLang, paths, ui, type Alternates, type Lang } from "@/content/i18n"
+import { articles, articlesIndex } from "@/content/articles"
+import { htmlLang, paths, ui, type Lang } from "@/content/i18n"
 import { getProject } from "@/content/projects"
 import { buildArticleStructuredData, buildArticlesIndexStructuredData } from "@/lib/structured-data"
 import { cn } from "@/lib/utils"
 import { cardShell, interactiveCardShell, stretchedLink } from "@/components/ui/card-shell"
 import { CardCta } from "@/components/ui/card"
 import { ArrowList } from "@/components/ui/arrow-list"
+import type {
+  Alternates,
+  Article,
+  ArticleBlockProps,
+  ArticlePageProps,
+  InlineTextProps,
+  LangProps,
+} from "@/types"
 
 /** Texte où les passages entre backticks sont rendus en `<code>`. */
-function Inline({ text }: { text: string }) {
+function Inline({ text }: InlineTextProps) {
   return text.split(/(`[^`]+`)/).map((part, i) =>
     part.startsWith("`") && part.endsWith("`") ? (
       <code key={i} className="bg-ink-alt text-cream rounded px-1.5 py-0.5 font-mono text-[0.88em]">
@@ -40,7 +48,7 @@ export function articleAlternates(article: Article): Alternates {
   }
 }
 
-function Block({ block }: { block: ArticleBlock }) {
+function Block({ block }: ArticleBlockProps) {
   switch (block.type) {
     case "h2":
       return (
@@ -66,7 +74,7 @@ function Block({ block }: { block: ArticleBlock }) {
 }
 
 /** Article technique : titre, points clés, corps, lien vers l'étude de cas. */
-export function ArticlePage({ article, lang }: { article: Article; lang: Lang }) {
+export function ArticlePage({ article, lang }: ArticlePageProps) {
   const t = articlesIndex[lang]
   const c = article.content[lang]
   const project = article.project ? getProject(article.project) : undefined
@@ -138,7 +146,7 @@ export function ArticlePage({ article, lang }: { article: Article; lang: Lang })
 }
 
 /** Liste des articles (/articles et /en/articles). */
-export function ArticlesIndexPage({ lang }: { lang: Lang }) {
+export function ArticlesIndexPage({ lang }: LangProps) {
   const t = articlesIndex[lang]
   return (
     <>

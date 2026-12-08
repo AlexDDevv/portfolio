@@ -1,3 +1,5 @@
+import type { NavLink } from "@/types"
+
 /**
  * Source de vérité pour les infos publiques du site.
  * Utilisée par les metadata, les données structurées, le footer et les pages.
@@ -16,8 +18,6 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/alexis-delporte/",
   },
 } as const
-
-export type NavLink = { href: string; label: string }
 
 /**
  * Liens de la barre de navigation, par langue. « Contact » est traité à part,

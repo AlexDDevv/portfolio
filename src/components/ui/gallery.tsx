@@ -1,8 +1,8 @@
 import Image from "next/image"
-import { ui, type Lang } from "@/content/i18n"
-import type { GalleryItem } from "@/types/project"
+import { ui } from "@/content/i18n"
 import { cn } from "@/lib/utils"
 import { interactiveCardShell } from "@/components/ui/card-shell"
+import type { GalleryProps } from "@/types"
 
 /**
  * Galerie de captures. Chaque vignette ouvre l'image en grand dans un
@@ -10,15 +10,7 @@ import { interactiveCardShell } from "@/components/ui/card-shell"
  * L'image tient dans l'écran sans défilement ; la page derrière est bloquée
  * pendant l'ouverture (globals.css).
  */
-export function Gallery({
-  items,
-  lang,
-  idPrefix,
-}: {
-  items: GalleryItem[]
-  lang: Lang
-  idPrefix: string
-}) {
+export function Gallery({ items, lang, idPrefix }: GalleryProps) {
   const t = ui[lang]
   return (
     <ul role="list" className="grid gap-6 sm:grid-cols-2">

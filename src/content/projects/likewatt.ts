@@ -1,4 +1,4 @@
-import type { Project } from "@/types/project"
+import type { Project } from "@/types"
 
 /** Expérience en entreprise : pas de badge de statut, pas de lien Code / Démo, pas de visuels (code et interface non publics). */
 export const likewatt: Project = {

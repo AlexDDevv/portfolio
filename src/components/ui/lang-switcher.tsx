@@ -1,7 +1,8 @@
-import { languages, ui, type Alternates, type Lang } from "@/content/i18n"
+import { languages, ui } from "@/content/i18n"
+import type { LangSwitcherProps } from "@/types"
 
 /** Sélecteur FR · EN vers l'équivalent de la page courante. */
-export function LangSwitcher({ lang, alternates }: { lang: Lang; alternates: Alternates }) {
+export function LangSwitcher({ lang, alternates }: LangSwitcherProps) {
   return (
     <ul
       role="list"

@@ -4,19 +4,20 @@ import { StructuredData } from "@/components/structured-data"
 import { CardGrid, Container, Eyebrow, Section } from "@/components/ui/section"
 import { TextLink } from "@/components/ui/text-link"
 import { Timeline } from "@/components/ui/timeline"
-import { paths, ui, type Lang } from "@/content/i18n"
-import { contactItems, cvPaths, profile, type TimelineItem } from "@/content/profile"
+import { paths, ui } from "@/content/i18n"
+import { contactItems, cvPaths, profile } from "@/content/profile"
 import { getProject, projects } from "@/content/projects"
 import { site } from "@/lib/site"
 import { buildHomeStructuredData } from "@/lib/structured-data"
 import { cn } from "@/lib/utils"
 import { interactiveCardShell } from "@/components/ui/card-shell"
+import type { ContactLinksProps, LangProps, TimelineItem } from "@/types"
 
 /**
  * Accueil (/ et /en) : portfolio et CV. Les projets d'abord, puis le parcours
  * et les canaux de contact direct.
  */
-export function HomePage({ lang }: { lang: Lang }) {
+export function HomePage({ lang }: LangProps) {
   const t = ui[lang]
   const p = profile[lang]
   const personal = projects.filter((project) => project.kind === "personal")
@@ -107,15 +108,7 @@ const en = {
  * Canaux de contact direct. Compact sous l'en-tête ; `detailed` affiche aussi
  * la valeur (adresse, identifiant) dans la section Contact.
  */
-function ContactLinks({
-  lang,
-  detailed = false,
-  className,
-}: {
-  lang: Lang
-  detailed?: boolean
-  className?: string
-}) {
+function ContactLinks({ lang, detailed = false, className }: ContactLinksProps) {
   const items = contactItems(lang)
 
   if (!detailed) {

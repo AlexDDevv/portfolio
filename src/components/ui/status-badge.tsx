@@ -1,12 +1,12 @@
-import { ui, type Lang } from "@/content/i18n"
-import type { ProjectStatus } from "@/types/project"
+import { ui } from "@/content/i18n"
 import { cn } from "@/lib/utils"
+import type { StatusBadgeProps } from "@/types"
 
 /**
  * Badge de statut d'un projet. « En cours » reprend le point vert du hero,
  * « Terminé » reste neutre.
  */
-export function StatusBadge({ status, lang }: { status: ProjectStatus; lang: Lang }) {
+export function StatusBadge({ status, lang }: StatusBadgeProps) {
   const inProgress = status === "in-progress"
   return (
     <span

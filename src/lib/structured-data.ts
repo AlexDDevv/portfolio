@@ -1,9 +1,9 @@
-import { articles, type Article } from "@/content/articles"
+import { articles } from "@/content/articles"
 import { htmlLang, paths, ui, type Lang } from "@/content/i18n"
 import { profile, profileUpdatedAt } from "@/content/profile"
 import { projects } from "@/content/projects"
 import { site } from "@/lib/site"
-import type { Project } from "@/types/project"
+import type { Article, Project } from "@/types"
 
 const personId = `${site.url}/#person`
 const websiteId = `${site.url}/#website`

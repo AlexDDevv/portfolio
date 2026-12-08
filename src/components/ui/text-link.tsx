@@ -1,20 +1,6 @@
-import type { ReactNode } from "react"
-import { ui, type Lang } from "@/content/i18n"
+import { ui } from "@/content/i18n"
 import { cn } from "@/lib/utils"
-
-type TextLinkProps = {
-  href: string
-  children: ReactNode
-  /** `accent` pour un lien ambre mis en avant, `subtle` pour un lien secondaire. */
-  tone?: "accent" | "subtle"
-  /** Ouvre dans un nouvel onglet, avec `rel` sécurisé et la mention lue par les lecteurs d'écran. */
-  external?: boolean
-  /** Flèche décorative « → ». Indépendante de `external` : la maquette n'en met pas partout. */
-  arrow?: boolean
-  className?: string
-  /** Langue de la mention « nouvel onglet » lue par les lecteurs d'écran. */
-  lang?: Lang
-}
+import type { BackLinkProps, TextLinkProps } from "@/types"
 
 const tones = {
   accent: "text-accent hover:text-accent-hover",
@@ -44,7 +30,7 @@ export function TextLink({
 }
 
 /** Lien de retour en tête de page, discret, en monospace. */
-export function BackLink({ href, children }: { href: string; children: ReactNode }) {
+export function BackLink({ href, children }: BackLinkProps) {
   return (
     <TextLink href={href} tone="subtle" className="text-meta font-mono">
       <span aria-hidden>←</span> {children}

@@ -1,5 +1,5 @@
-import type { ReactNode } from "react"
 import { cn } from "@/lib/utils"
+import type { ArrowListProps } from "@/types"
 
 /** Liste à puces fléchées « → » : réalisations, points clés, listes d'article. */
 export function ArrowList({
@@ -7,14 +7,7 @@ export function ArrowList({
   render = (item) => item,
   className,
   itemClassName,
-}: {
-  items: string[]
-  /** Rendu d'un élément, ex. avec le code en ligne d'un article. */
-  render?: (item: string) => ReactNode
-  className?: string
-  /** Taille et interlignage des éléments. */
-  itemClassName?: string
-}) {
+}: ArrowListProps) {
   return (
     <ul role="list" className={cn("grid gap-3", className)}>
       {items.map((item) => (

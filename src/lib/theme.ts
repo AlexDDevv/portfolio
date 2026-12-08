@@ -1,5 +1,3 @@
-export type Theme = "light" | "dark"
-
 /** Clé de persistance du choix explicite de l'utilisateur. */
 export const THEME_KEY = "theme"
 

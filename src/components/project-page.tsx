@@ -7,17 +7,17 @@ import { Gallery } from "@/components/ui/gallery"
 import { ProjectLinks } from "@/components/ui/project-links"
 import { CardGrid, Container, Eyebrow } from "@/components/ui/section"
 import { StatusBadge } from "@/components/ui/status-badge"
-import { paths, ui, type Lang } from "@/content/i18n"
+import { paths, ui } from "@/content/i18n"
 import { projects } from "@/content/projects"
 import { buildProjectStructuredData } from "@/lib/structured-data"
-import type { Project } from "@/types/project"
 import { cn } from "@/lib/utils"
 import { ArrowList } from "@/components/ui/arrow-list"
+import type { LabelledListProps, ParagraphsProps, ProjectPageProps } from "@/types"
 
 /**
  * Étude de cas : Contexte / Problème / Ce que j'ai fait / Difficultés / Résultat / Stack / Liens.
  */
-export function ProjectPage({ project, lang }: { project: Project; lang: Lang }) {
+export function ProjectPage({ project, lang }: ProjectPageProps) {
   const t = ui[lang]
   const c = project.content[lang]
   const others = projects.filter((other) => other.slug !== project.slug)
@@ -142,7 +142,7 @@ export function ProjectPage({ project, lang }: { project: Project; lang: Lang })
   )
 }
 
-function Paragraphs({ items }: { items: string[] }) {
+function Paragraphs({ items }: ParagraphsProps) {
   return (
     <div className="grid gap-4">
       {items.map((text) => (
@@ -154,7 +154,7 @@ function Paragraphs({ items }: { items: string[] }) {
   )
 }
 
-function LabelledList({ entries }: { entries: { label: string; value: string }[] }) {
+function LabelledList({ entries }: LabelledListProps) {
   return (
     <dl className="grid gap-5">
       {entries.map((entry) => (

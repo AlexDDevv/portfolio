@@ -12,7 +12,7 @@ import mobile from "@/assets/projets/nuit-d-encre/mobile.png"
 import noterMaPage from "@/assets/projets/nuit-d-encre/noter-ma-page.png"
 import recherche from "@/assets/projets/nuit-d-encre/recherche.png"
 import spoiler from "@/assets/projets/nuit-d-encre/spoiler.png"
-import type { Project } from "@/types/project"
+import type { Project } from "@/types"
 
 /** Source de vérité : CONTEXT.md et la roadmap du dépôt Nuit d'Encre. */
 export const nuitDEncre: Project = {

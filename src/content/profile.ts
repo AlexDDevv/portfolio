@@ -1,4 +1,5 @@
 import type { Lang } from "@/content/i18n"
+import type { Profile } from "@/types"
 import { site } from "@/lib/site"
 
 /** CV au format PDF, un par langue, servis depuis public/cv/. Chemins stables : des CV envoyés y pointent. */
@@ -9,22 +10,6 @@ export const cvPaths: Record<Lang, string> = {
 
 /** Dernière révision du contenu de l'accueil, / et /en (AAAA-MM-JJ). */
 export const profileUpdatedAt = "2026-11-21"
-
-export type TimelineItem = {
-  title: string
-  org: string
-  dates: string
-  /** Étude de cas liée, ex. l'expérience Likewatt. */
-  caseStudy?: string
-}
-
-type Profile = {
-  subtitle: string
-  location: string
-  intro: string
-  experiences: TimelineItem[]
-  education: TimelineItem[]
-}
 
 /** Contenu de l'accueil (/ et /en), repris du portfolio. */
 export const profile: Record<Lang, Profile> = {

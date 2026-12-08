@@ -1,4 +1,4 @@
-import type { Project } from "@/types/project"
+import type { Project } from "@/types"
 
 /** Contenu repris de la page projet du portfolio (source de vérité). */
 export const grindrise: Project = {

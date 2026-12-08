@@ -1,22 +1,13 @@
 import { TextLink } from "@/components/ui/text-link"
-import { ui, type Lang } from "@/content/i18n"
+import { ui } from "@/content/i18n"
 import { cn } from "@/lib/utils"
+import type { ProjectLinksProps } from "@/types"
 
 /**
  * Liens Code / Démo d'un projet. Une URL vide ou absente masque le lien ;
  * sans aucun lien, rien n'est rendu.
  */
-export function ProjectLinks({
-  repo,
-  demo,
-  lang,
-  className,
-}: {
-  repo?: string
-  demo?: string
-  lang: Lang
-  className?: string
-}) {
+export function ProjectLinks({ repo, demo, lang, className }: ProjectLinksProps) {
   const t = ui[lang]
   const links: { href: string; label: string }[] = []
   if (repo) links.push({ href: repo, label: t.code })

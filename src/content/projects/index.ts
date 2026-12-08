@@ -1,7 +1,7 @@
-import type { Project } from "@/types/project"
 import { grindrise } from "./grindrise"
 import { likewatt } from "./likewatt"
 import { nuitDEncre } from "./nuit-d-encre"
+import type { Project } from "@/types"
 
 /**
  * Source unique des études de cas, dans l'ordre d'affichage.

@@ -1,15 +1,7 @@
-import type { ReactNode } from "react"
-
-export type TimelineEntry = {
-  title: string
-  org: string
-  dates: string
-  /** Contenu additionnel sous l'entrée, ex. un lien vers une étude de cas. */
-  extra?: ReactNode
-}
+import type { TimelineProps } from "@/types"
 
 /** Frise verticale : un trait, un point ambre par entrée, dates en monospace. */
-export function Timeline({ items }: { items: TimelineEntry[] }) {
+export function Timeline({ items }: TimelineProps) {
   return (
     <ol role="list" className="border-line-strong grid gap-8 border-l pl-6 sm:pl-8">
       {items.map((item) => (
