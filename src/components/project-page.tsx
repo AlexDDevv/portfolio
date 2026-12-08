@@ -13,6 +13,7 @@ import { projects } from "@/content/projects"
 import { buildProjectStructuredData } from "@/lib/structured-data"
 import type { Project } from "@/types/project"
 import { cn } from "@/lib/utils"
+import { ArrowList } from "@/components/ui/arrow-list"
 
 /**
  * Étude de cas : Contexte / Problème / Ce que j'ai fait / Difficultés / Résultat / Stack / Liens.
@@ -32,18 +33,12 @@ export function ProjectPage({ project, lang }: { project: Project; lang: Lang })
       title: t.work,
       content: (
         <div className="grid gap-10">
-          <ul role="list" className="grid gap-3.5">
-            {c.work.map((item) => (
-              <li key={item} className="text-muted text-body flex gap-3 leading-[1.7]">
-                <span aria-hidden className="text-accent mt-[0.1em] shrink-0 font-mono">
-                  →
-                </span>
-                <span>
-                  <WithTodos text={item} />
-                </span>
-              </li>
-            ))}
-          </ul>
+          <ArrowList
+            items={c.work}
+            render={(item) => <WithTodos text={item} />}
+            className="gap-3.5"
+            itemClassName="text-body leading-[1.7]"
+          />
           {c.technical.length > 0 ? (
             <div className="grid gap-5">
               <h3 className="text-heading-sm font-semibold">{t.technical}</h3>

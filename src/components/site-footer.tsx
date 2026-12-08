@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { Logo } from "@/components/ui/logo"
-import { Container } from "@/components/ui/section"
+import { Container, Eyebrow } from "@/components/ui/section"
 import { TextLink } from "@/components/ui/text-link"
 import { paths, ui, type Lang } from "@/content/i18n"
 import { cvPaths } from "@/content/profile"
@@ -15,9 +15,7 @@ const heading = {
 function Column({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <nav aria-labelledby={id} className="grid content-start gap-3">
-      <p id={id} className="tracking-label font-mono text-xs uppercase">
-        {title}
-      </p>
+      <Eyebrow id={id}>{title}</Eyebrow>
       <ul role="list" className="grid gap-2">
         {children}
       </ul>

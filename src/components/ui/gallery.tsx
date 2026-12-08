@@ -1,6 +1,8 @@
 import Image from "next/image"
 import { ui, type Lang } from "@/content/i18n"
 import type { GalleryItem } from "@/types/project"
+import { cn } from "@/lib/utils"
+import { interactiveCardShell } from "@/components/ui/card-shell"
 
 /**
  * Galerie de captures. Chaque vignette ouvre l'image en grand dans un
@@ -30,7 +32,7 @@ export function Gallery({
                 type="button"
                 popoverTarget={id}
                 aria-label={t.enlarge(item.caption)}
-                className="border-line-strong bg-surface shadow-card hover:border-line-hover hover:shadow-card-raised block cursor-zoom-in overflow-hidden rounded-xl border transition-[box-shadow,border-color]"
+                className={cn(interactiveCardShell, "block cursor-zoom-in overflow-hidden")}
               >
                 <Image
                   src={item.image}

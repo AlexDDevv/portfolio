@@ -6,9 +6,22 @@ export function Container({ children, className }: { children: ReactNode; classN
   return <div className={cn("mx-auto w-full max-w-[1080px] px-6", className)}>{children}</div>
 }
 
-/** Numéro + libellé en monospace au-dessus d'un titre, ex. « 01 · Ce que je propose ». */
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="text-faint tracking-label font-mono text-xs uppercase">{children}</p>
+/** Surtitre en petites capitales monospace : numéro de section, intitulé de colonne, libellé de carte. */
+export function Eyebrow({
+  children,
+  as: Tag = "p",
+  id,
+}: {
+  children: ReactNode
+  /** `span` dans un contenu en ligne (lien, bouton). */
+  as?: "p" | "span"
+  id?: string
+}) {
+  return (
+    <Tag id={id} className="text-faint tracking-label font-mono text-xs uppercase">
+      {children}
+    </Tag>
+  )
 }
 
 /** Paragraphe de corps de carte, à la taille et l'interlignage de la maquette. */

@@ -1,7 +1,7 @@
 import { PageShell } from "@/components/page-shell"
 import { ProjectCard } from "@/components/project-card"
 import { StructuredData } from "@/components/structured-data"
-import { CardGrid, Container, Section } from "@/components/ui/section"
+import { CardGrid, Container, Eyebrow, Section } from "@/components/ui/section"
 import { TextLink } from "@/components/ui/text-link"
 import { Timeline } from "@/components/ui/timeline"
 import { paths, ui, type Lang } from "@/content/i18n"
@@ -10,6 +10,7 @@ import { getProject, projects } from "@/content/projects"
 import { site } from "@/lib/site"
 import { buildHomeStructuredData } from "@/lib/structured-data"
 import { cn } from "@/lib/utils"
+import { interactiveCardShell } from "@/components/ui/card-shell"
 
 /**
  * Accueil (/ et /en) : portfolio et CV. Les projets d'abord, puis le parcours
@@ -143,11 +144,9 @@ function ContactLinks({
           <a
             href={item.href}
             {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="bg-surface border-line-strong shadow-card hover:border-line-hover hover:shadow-card-raised group grid gap-1.5 rounded-xl border p-5 transition-[box-shadow,border-color]"
+            className={cn(interactiveCardShell, "group grid gap-1.5 p-5")}
           >
-            <span className="text-faint tracking-label font-mono text-xs uppercase">
-              {item.label}
-            </span>
+            <Eyebrow as="span">{item.label}</Eyebrow>
             <span className="text-accent group-hover:text-accent-hover text-base font-medium break-all transition-colors">
               {item.value}
               {item.external ? <span className="sr-only"> {ui[lang].newTab}</span> : null}

@@ -37,3 +37,12 @@ export function TagList({
     </ul>
   )
 }
+
+/** Appel en bas d'une carte entièrement cliquable : décoratif, le lien étiré porte déjà le nom. */
+export function CardCta({ children }: { children: ReactNode }) {
+  return (
+    <p aria-hidden className="text-accent text-body-sm font-medium">
+      {children} →
+    </p>
+  )
+}

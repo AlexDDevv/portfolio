@@ -42,3 +42,12 @@ export function TextLink({
     </a>
   )
 }
+
+/** Lien de retour en tête de page, discret, en monospace. */
+export function BackLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <TextLink href={href} tone="subtle" className="text-meta font-mono">
+      <span aria-hidden>←</span> {children}
+    </TextLink>
+  )
+}

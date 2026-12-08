@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import { SiteFooter } from "@/components/site-footer"
 import { LangSwitcher } from "@/components/ui/lang-switcher"
 import { Container } from "@/components/ui/section"
-import { TextLink } from "@/components/ui/text-link"
+import { BackLink, TextLink } from "@/components/ui/text-link"
 import { htmlLang, paths, type Lang } from "@/content/i18n"
 import { host, legal } from "@/lib/legal"
 import { site } from "@/lib/site"
@@ -49,9 +49,9 @@ export function LegalPage({ lang }: { lang: Lang }) {
           <div className="mx-auto grid max-w-[760px] gap-8">
             <header className="grid gap-4">
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <TextLink href={paths.home[lang]} tone="subtle" className="text-meta font-mono">
-                  <span aria-hidden>←</span> {fr ? "Retour à l'accueil" : "Back to home"}
-                </TextLink>
+                <BackLink href={paths.home[lang]}>
+                  {fr ? "Retour à l'accueil" : "Back to home"}
+                </BackLink>
                 <LangSwitcher lang={lang} alternates={paths.legal} />
               </div>
               <h1 className="heading-article">{fr ? "Mentions légales" : "Legal notice"}</h1>

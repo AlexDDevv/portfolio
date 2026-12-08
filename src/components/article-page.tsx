@@ -1,12 +1,16 @@
 import { Fragment } from "react"
 import { PageShell } from "@/components/page-shell"
 import { StructuredData } from "@/components/structured-data"
-import { Container, Eyebrow } from "@/components/ui/section"
-import { TextLink } from "@/components/ui/text-link"
+import { Body, Container, Eyebrow } from "@/components/ui/section"
+import { BackLink, TextLink } from "@/components/ui/text-link"
 import { articles, articlesIndex, type Article, type ArticleBlock } from "@/content/articles"
 import { htmlLang, paths, ui, type Alternates, type Lang } from "@/content/i18n"
 import { getProject } from "@/content/projects"
 import { buildArticleStructuredData, buildArticlesIndexStructuredData } from "@/lib/structured-data"
+import { cn } from "@/lib/utils"
+import { cardShell, interactiveCardShell, stretchedLink } from "@/components/ui/card-shell"
+import { CardCta } from "@/components/ui/card"
+import { ArrowList } from "@/components/ui/arrow-list"
 
 /** Texte où les passages entre backticks sont rendus en `<code>`. */
 function Inline({ text }: { text: string }) {
@@ -52,18 +56,11 @@ function Block({ block }: { block: ArticleBlock }) {
       )
     case "ul":
       return (
-        <ul role="list" className="grid gap-3">
-          {block.items.map((item) => (
-            <li key={item} className="text-muted text-reading flex gap-3 leading-[1.7]">
-              <span aria-hidden className="text-accent mt-[0.1em] shrink-0 font-mono">
-                →
-              </span>
-              <span>
-                <Inline text={item} />
-              </span>
-            </li>
-          ))}
-        </ul>
+        <ArrowList
+          items={block.items}
+          render={(item) => <Inline text={item} />}
+          itemClassName="text-reading leading-[1.7]"
+        />
       )
   }
 }
@@ -81,9 +78,7 @@ export function ArticlePage({ article, lang }: { article: Article; lang: Lang })
         <article aria-labelledby="article-title">
           <Container className="py-16 sm:py-20">
             <div className="mx-auto grid max-w-[720px] gap-7">
-              <TextLink href={paths.articles[lang]} tone="subtle" className="text-meta font-mono">
-                <span aria-hidden>←</span> {t.back}
-              </TextLink>
+              <BackLink href={paths.articles[lang]}>{t.back}</BackLink>
               <header className="grid gap-5">
                 <h1 id="article-title" className="heading-article text-pretty">
                   {c.title}
@@ -108,25 +103,15 @@ export function ArticlePage({ article, lang }: { article: Article; lang: Lang })
                 <p className="text-lead-sm text-pretty">{c.lead}</p>
               </header>
 
-              <aside
-                aria-labelledby="takeaways-title"
-                className="bg-surface border-line-strong shadow-card grid gap-4 rounded-xl border p-6"
-              >
+              <aside aria-labelledby="takeaways-title" className={cn(cardShell, "grid gap-4 p-6")}>
                 <Eyebrow>
                   <span id="takeaways-title">{t.takeaways}</span>
                 </Eyebrow>
-                <ul role="list" className="grid gap-3">
-                  {c.takeaways.map((item) => (
-                    <li key={item} className="text-muted text-body flex gap-3 leading-[1.65]">
-                      <span aria-hidden className="text-accent mt-[0.1em] shrink-0 font-mono">
-                        →
-                      </span>
-                      <span>
-                        <Inline text={item} />
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <ArrowList
+                  items={c.takeaways}
+                  render={(item) => <Inline text={item} />}
+                  itemClassName="text-body leading-[1.65]"
+                />
               </aside>
 
               <div className="grid gap-5">
@@ -170,7 +155,7 @@ export function ArticlesIndexPage({ lang }: { lang: Lang }) {
                 const c = article.content[lang]
                 return (
                   <li key={article.key}>
-                    <article className="bg-surface border-line-strong shadow-card hover:border-line-hover hover:shadow-card-raised relative grid gap-3 rounded-xl border p-6 transition-[box-shadow,border-color] sm:p-7">
+                    <article className={cn(interactiveCardShell, "relative grid gap-3 p-6 sm:p-7")}>
                       <p className="text-faint text-meta font-mono">
                         <time dateTime={article.publishedAt}>
                           {formatDate(article.publishedAt, lang)}
@@ -179,17 +164,12 @@ export function ArticlesIndexPage({ lang }: { lang: Lang }) {
                         {t.minutes(article.readingMinutes)}
                       </p>
                       <h2 className="text-card-title leading-[1.3] font-semibold">
-                        <a
-                          href={paths.article(lang, c.slug)}
-                          className="after:absolute after:inset-0 after:rounded-xl"
-                        >
+                        <a href={paths.article(lang, c.slug)} className={stretchedLink}>
                           {c.title}
                         </a>
                       </h2>
-                      <p className="text-muted text-body leading-[1.65]">{c.description}</p>
-                      <p className="text-accent text-body-sm font-medium">
-                        {t.read} <span aria-hidden>→</span>
-                      </p>
+                      <Body>{c.description}</Body>
+                      <CardCta>{t.read}</CardCta>
                     </article>
                   </li>
                 )
