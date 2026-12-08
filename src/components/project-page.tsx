@@ -34,7 +34,7 @@ export function ProjectPage({ project, lang }: { project: Project; lang: Lang })
         <div className="grid gap-10">
           <ul role="list" className="grid gap-3.5">
             {c.work.map((item) => (
-              <li key={item} className="text-muted flex gap-3 text-[15.5px] leading-[1.7]">
+              <li key={item} className="text-muted text-body flex gap-3 leading-[1.7]">
                 <span aria-hidden className="text-accent mt-[0.1em] shrink-0 font-mono">
                   →
                 </span>
@@ -46,7 +46,7 @@ export function ProjectPage({ project, lang }: { project: Project; lang: Lang })
           </ul>
           {c.technical.length > 0 ? (
             <div className="grid gap-5">
-              <h3 className="text-[19px] font-semibold">{t.technical}</h3>
+              <h3 className="text-heading-sm font-semibold">{t.technical}</h3>
               <LabelledList entries={c.technical} />
             </div>
           ) : null}
@@ -102,19 +102,14 @@ export function ProjectPage({ project, lang }: { project: Project; lang: Lang })
           <header>
             <Container className="grid gap-6 py-20 sm:py-24">
               <Eyebrow>{t.caseStudy}</Eyebrow>
-              <h1
-                id="project-title"
-                className="text-[clamp(2.375rem,7vw,4.25rem)] leading-[1.03] font-semibold tracking-[-0.03em]"
-              >
+              <h1 id="project-title" className="heading-display">
                 {c.title}
               </h1>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <p className="text-accent font-mono text-[15px] tracking-[0.02em]">{c.dates}</p>
+                <p className="text-accent text-body-sm tracking-mono font-mono">{c.dates}</p>
                 {project.status ? <StatusBadge status={project.status} lang={lang} /> : null}
               </div>
-              <p className="max-w-[44ch] text-[clamp(1.1875rem,2.6vw,1.5rem)] leading-[1.5] text-pretty">
-                {c.summary}
-              </p>
+              <p className="text-lead max-w-[44ch] text-pretty">{c.summary}</p>
               <ProjectLinks repo={project.repo} demo={project.demo} lang={lang} />
             </Container>
           </header>
@@ -129,10 +124,7 @@ export function ProjectPage({ project, lang }: { project: Project; lang: Lang })
               <Container className="grid gap-6 py-12 sm:py-16 md:grid-cols-[220px_1fr] md:gap-12">
                 <div className="grid content-start gap-2">
                   <Eyebrow>{String(i + 1).padStart(2, "0")}</Eyebrow>
-                  <h2
-                    id={`${block.id}-title`}
-                    className="text-[clamp(1.5rem,3vw,1.875rem)] leading-[1.2] font-semibold tracking-[-0.02em]"
-                  >
+                  <h2 id={`${block.id}-title`} className="heading-block">
                     {block.title}
                   </h2>
                 </div>
@@ -144,10 +136,7 @@ export function ProjectPage({ project, lang }: { project: Project; lang: Lang })
 
         <section aria-labelledby="others-title" className="border-line border-t">
           <Container className="py-16 sm:py-20">
-            <h2
-              id="others-title"
-              className="text-[clamp(1.5rem,3vw,1.875rem)] leading-[1.2] font-semibold tracking-[-0.02em]"
-            >
+            <h2 id="others-title" className="heading-block">
               {t.otherProjects}
             </h2>
             <CardGrid columns={2} className="mt-8">
@@ -168,7 +157,7 @@ function Paragraphs({ items }: { items: string[] }) {
   return (
     <div className="grid gap-4">
       {items.map((text) => (
-        <p key={text} className="text-muted text-[16.5px] leading-[1.7]">
+        <p key={text} className="text-muted text-body-lg leading-[1.7]">
           <WithTodos text={text} />
         </p>
       ))}
@@ -181,8 +170,8 @@ function LabelledList({ entries }: { entries: { label: string; value: string }[]
     <dl className="grid gap-5">
       {entries.map((entry) => (
         <div key={entry.label} className="border-line-strong grid gap-2 border-l-2 pl-5">
-          <dt className="text-accent font-mono text-[13px] tracking-[0.04em]">{entry.label}</dt>
-          <dd className="text-muted text-[15px] leading-[1.7]">{entry.value}</dd>
+          <dt className="text-accent text-meta font-mono tracking-[0.04em]">{entry.label}</dt>
+          <dd className="text-muted text-body-sm leading-[1.7]">{entry.value}</dd>
         </div>
       ))}
     </dl>

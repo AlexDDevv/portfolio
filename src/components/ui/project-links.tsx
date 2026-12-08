@@ -28,7 +28,13 @@ export function ProjectLinks({
     <ul role="list" className={cn("flex flex-wrap gap-x-5 gap-y-2", className)}>
       {links.map((link) => (
         <li key={link.label}>
-          <TextLink href={link.href} external arrow lang={lang} className="text-[15px] font-medium">
+          <TextLink
+            href={link.href}
+            external
+            arrow
+            lang={lang}
+            className="text-body-sm font-medium"
+          >
             {link.label}
           </TextLink>
         </li>

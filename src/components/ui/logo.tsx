@@ -32,7 +32,7 @@ export function Logo({
       />
       <span
         className={cn(
-          "text-subtle font-mono text-[13px] tracking-[0.06em]",
+          "text-subtle text-meta font-mono tracking-[0.06em]",
           compact && "hidden lg:inline"
         )}
       >

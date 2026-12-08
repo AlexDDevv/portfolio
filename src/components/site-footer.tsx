@@ -15,7 +15,7 @@ const heading = {
 function Column({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <nav aria-labelledby={id} className="grid content-start gap-3">
-      <p id={id} className="font-mono text-xs tracking-[0.14em] uppercase">
+      <p id={id} className="tracking-label font-mono text-xs uppercase">
         {title}
       </p>
       <ul role="list" className="grid gap-2">

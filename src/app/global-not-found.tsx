@@ -16,9 +16,7 @@ export default function GlobalNotFound() {
       <main id="main">
         <Container className="grid min-h-[80vh] content-center gap-6 py-20">
           <p className="text-accent font-mono text-sm">404</p>
-          <h1 className="text-[clamp(2rem,6vw,3.5rem)] leading-[1.1] font-semibold tracking-[-0.03em]">
-            Cette page n&apos;existe pas ou a été déplacée.
-          </h1>
+          <h1 className="heading-page">Cette page n&apos;existe pas ou a été déplacée.</h1>
           <p lang="en" className="text-subtle text-lg">
             This page doesn&apos;t exist or has moved.
           </p>

@@ -28,7 +28,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <TextLink
           href={paths.project(lang, item.caseStudy)}
           arrow
-          className="mt-1 text-[15px] font-medium"
+          className="text-body-sm mt-1 font-medium"
         >
           {t.caseStudy} {getProject(item.caseStudy)?.content[lang].title}
         </TextLink>
@@ -41,19 +41,14 @@ export function HomePage({ lang }: { lang: Lang }) {
       <PageShell lang={lang} alternates={paths.home} contactHref={`#${anchors.contact}`}>
         <section id="top" aria-labelledby="profile-title">
           <Container className="grid gap-6 py-20 sm:py-24">
-            <h1
-              id="profile-title"
-              className="text-[clamp(2.375rem,7vw,4.25rem)] leading-[1.03] font-semibold tracking-[-0.03em]"
-            >
+            <h1 id="profile-title" className="heading-display">
               {site.name}
             </h1>
-            <p className="text-accent font-mono text-[clamp(0.875rem,2vw,1.0625rem)] tracking-[0.02em]">
+            <p className="text-accent tracking-mono font-mono text-[clamp(0.875rem,2vw,1.0625rem)]">
               {p.subtitle}
             </p>
             <p className="text-subtle text-base">{p.location}</p>
-            <p className="max-w-[44ch] text-[clamp(1.1875rem,2.6vw,1.5rem)] leading-[1.5] text-pretty">
-              {p.intro}
-            </p>
+            <p className="text-lead max-w-[44ch] text-pretty">{p.intro}</p>
             <ContactLinks lang={lang} className="mt-2" />
           </Container>
         </section>
@@ -131,7 +126,7 @@ function ContactLinks({
               href={item.href}
               external={item.external}
               lang={lang}
-              className="text-[15px] font-medium"
+              className="text-body-sm font-medium"
             >
               {item.label}
             </TextLink>
@@ -150,7 +145,7 @@ function ContactLinks({
             {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="bg-surface border-line-strong shadow-card hover:border-line-hover hover:shadow-card-raised group grid gap-1.5 rounded-xl border p-5 transition-[box-shadow,border-color]"
           >
-            <span className="text-faint font-mono text-xs tracking-[0.14em] uppercase">
+            <span className="text-faint tracking-label font-mono text-xs uppercase">
               {item.label}
             </span>
             <span className="text-accent group-hover:text-accent-hover text-base font-medium break-all transition-colors">

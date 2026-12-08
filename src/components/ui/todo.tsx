@@ -5,7 +5,7 @@ const TODO_PATTERN = /(\[À COMPLÉTER[^\]]*\])/
 /** Information encore manquante, signalée en évidence sur la page. */
 export function Todo({ children }: { children: ReactNode }) {
   return (
-    <mark className="bg-amber/20 text-cream rounded px-1.5 py-0.5 font-mono text-[13px]">
+    <mark className="bg-amber/20 text-cream text-meta rounded px-1.5 py-0.5 font-mono">
       {children}
     </mark>
   )

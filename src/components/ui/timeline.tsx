@@ -18,9 +18,9 @@ export function Timeline({ items }: { items: TimelineEntry[] }) {
             aria-hidden
             className="bg-amber ring-ink absolute top-[7px] -left-[29px] size-2.5 rounded-full ring-4 sm:-left-[37px]"
           />
-          <p className="text-faint font-mono text-[13px] tracking-[0.02em]">{item.dates}</p>
-          <h3 className="text-[19px] leading-snug font-semibold">{item.title}</h3>
-          <p className="text-muted text-[15.5px] leading-[1.6]">{item.org}</p>
+          <p className="text-faint text-meta tracking-mono font-mono">{item.dates}</p>
+          <h3 className="text-heading-sm leading-snug font-semibold">{item.title}</h3>
+          <p className="text-muted text-body leading-[1.6]">{item.org}</p>
           {item.extra}
         </li>
       ))}

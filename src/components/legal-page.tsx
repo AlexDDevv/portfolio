@@ -10,8 +10,8 @@ import { site } from "@/lib/site"
 function Article({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="border-line-strong grid gap-3 border-t pt-7">
-      <h2 className="text-[19px] font-semibold">{title}</h2>
-      <div className="text-muted grid gap-3 text-[15.5px] leading-[1.7]">{children}</div>
+      <h2 className="text-heading-sm font-semibold">{title}</h2>
+      <div className="text-muted text-body grid gap-3 leading-[1.7]">{children}</div>
     </section>
   )
 }
@@ -49,20 +49,18 @@ export function LegalPage({ lang }: { lang: Lang }) {
           <div className="mx-auto grid max-w-[760px] gap-8">
             <header className="grid gap-4">
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <TextLink href={paths.home[lang]} tone="subtle" className="font-mono text-[13px]">
+                <TextLink href={paths.home[lang]} tone="subtle" className="text-meta font-mono">
                   <span aria-hidden>←</span> {fr ? "Retour à l'accueil" : "Back to home"}
                 </TextLink>
                 <LangSwitcher lang={lang} alternates={paths.legal} />
               </div>
-              <h1 className="text-[clamp(1.875rem,4.4vw,2.5rem)] leading-[1.1] font-semibold tracking-tight">
-                {fr ? "Mentions légales" : "Legal notice"}
-              </h1>
-              <p className="text-subtle text-[15.5px]">
+              <h1 className="heading-article">{fr ? "Mentions légales" : "Legal notice"}</h1>
+              <p className="text-subtle text-body">
                 {fr ? "Dernière mise à jour : " : "Last updated: "}
                 <time dateTime={legal.updatedAt}>{updatedAt}</time>
               </p>
               {fr ? null : (
-                <p className="text-subtle text-[15.5px]">
+                <p className="text-subtle text-body">
                   This English version is provided for convenience. In case of discrepancy, the{" "}
                   <TextLink href={paths.legal.fr}>French version</TextLink> prevails.
                 </p>

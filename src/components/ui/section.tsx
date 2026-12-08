@@ -8,12 +8,12 @@ export function Container({ children, className }: { children: ReactNode; classN
 
 /** Numéro + libellé en monospace au-dessus d'un titre, ex. « 01 · Ce que je propose ». */
 export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="text-faint font-mono text-xs tracking-[0.14em] uppercase">{children}</p>
+  return <p className="text-faint tracking-label font-mono text-xs uppercase">{children}</p>
 }
 
 /** Paragraphe de corps de carte, à la taille et l'interlignage de la maquette. */
 export function Body({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <p className={cn("text-muted text-[15.5px] leading-[1.65]", className)}>{children}</p>
+  return <p className={cn("text-muted text-body leading-[1.65]", className)}>{children}</p>
 }
 
 /**
@@ -70,10 +70,7 @@ export function Section({ id, eyebrow, title, intro, children, alt = false }: Se
     >
       <Container className="py-16 sm:py-20">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h2
-          id={titleId}
-          className="mt-3 max-w-[24ch] text-[clamp(1.75rem,4vw,2.5rem)] leading-[1.15] font-semibold tracking-[-0.02em]"
-        >
+        <h2 id={titleId} className="heading-section mt-3 max-w-[24ch]">
           {title}
         </h2>
         {intro ? (

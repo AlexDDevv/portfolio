@@ -40,16 +40,13 @@ function Block({ block }: { block: ArticleBlock }) {
   switch (block.type) {
     case "h2":
       return (
-        <h2
-          id={block.id}
-          className="mt-8 scroll-mt-24 text-[clamp(1.375rem,2.6vw,1.75rem)] leading-[1.25] font-semibold tracking-[-0.02em]"
-        >
+        <h2 id={block.id} className="heading-sub mt-8 scroll-mt-24">
           {block.text}
         </h2>
       )
     case "p":
       return (
-        <p className="text-muted text-[17px] leading-[1.75]">
+        <p className="text-muted text-reading leading-[1.75]">
           <Inline text={block.text} />
         </p>
       )
@@ -57,7 +54,7 @@ function Block({ block }: { block: ArticleBlock }) {
       return (
         <ul role="list" className="grid gap-3">
           {block.items.map((item) => (
-            <li key={item} className="text-muted flex gap-3 text-[17px] leading-[1.7]">
+            <li key={item} className="text-muted text-reading flex gap-3 leading-[1.7]">
               <span aria-hidden className="text-accent mt-[0.1em] shrink-0 font-mono">
                 →
               </span>
@@ -84,17 +81,14 @@ export function ArticlePage({ article, lang }: { article: Article; lang: Lang })
         <article aria-labelledby="article-title">
           <Container className="py-16 sm:py-20">
             <div className="mx-auto grid max-w-[720px] gap-7">
-              <TextLink href={paths.articles[lang]} tone="subtle" className="font-mono text-[13px]">
+              <TextLink href={paths.articles[lang]} tone="subtle" className="text-meta font-mono">
                 <span aria-hidden>←</span> {t.back}
               </TextLink>
               <header className="grid gap-5">
-                <h1
-                  id="article-title"
-                  className="text-[clamp(1.875rem,4.6vw,2.75rem)] leading-[1.12] font-semibold tracking-[-0.025em] text-pretty"
-                >
+                <h1 id="article-title" className="heading-article text-pretty">
                   {c.title}
                 </h1>
-                <p className="text-subtle font-mono text-[13px]">
+                <p className="text-subtle text-meta font-mono">
                   {t.published}{" "}
                   <time dateTime={article.publishedAt}>
                     {formatDate(article.publishedAt, lang)}
@@ -111,9 +105,7 @@ export function ArticlePage({ article, lang }: { article: Article; lang: Lang })
                   {" · "}
                   {t.minutes(article.readingMinutes)}
                 </p>
-                <p className="text-[clamp(1.125rem,2.2vw,1.3125rem)] leading-[1.6] text-pretty">
-                  {c.lead}
-                </p>
+                <p className="text-lead-sm text-pretty">{c.lead}</p>
               </header>
 
               <aside
@@ -125,7 +117,7 @@ export function ArticlePage({ article, lang }: { article: Article; lang: Lang })
                 </Eyebrow>
                 <ul role="list" className="grid gap-3">
                   {c.takeaways.map((item) => (
-                    <li key={item} className="text-muted flex gap-3 text-[15.5px] leading-[1.65]">
+                    <li key={item} className="text-muted text-body flex gap-3 leading-[1.65]">
                       <span aria-hidden className="text-accent mt-[0.1em] shrink-0 font-mono">
                         →
                       </span>
@@ -144,7 +136,7 @@ export function ArticlePage({ article, lang }: { article: Article; lang: Lang })
               </div>
 
               {project ? (
-                <p className="border-line-strong border-t pt-7 text-[15.5px]">
+                <p className="border-line-strong text-body border-t pt-7">
                   <TextLink href={paths.project(lang, project.slug)} arrow className="font-medium">
                     {t.caseStudy}
                     {lang === "fr" ? " : " : ": "}
@@ -170,10 +162,8 @@ export function ArticlesIndexPage({ lang }: { lang: Lang }) {
         <Container className="py-16 sm:py-20">
           <div className="mx-auto grid max-w-[720px] gap-10">
             <header className="grid gap-4">
-              <h1 className="text-[clamp(2.125rem,6vw,3.5rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
-                {ui[lang].articles}
-              </h1>
-              <p className="text-subtle max-w-[52ch] text-[17px] leading-relaxed">{t.lead}</p>
+              <h1 className="heading-page">{ui[lang].articles}</h1>
+              <p className="text-subtle text-reading max-w-[52ch] leading-relaxed">{t.lead}</p>
             </header>
             <ul role="list" className="grid gap-6">
               {articles.map((article) => {
@@ -181,14 +171,14 @@ export function ArticlesIndexPage({ lang }: { lang: Lang }) {
                 return (
                   <li key={article.key}>
                     <article className="bg-surface border-line-strong shadow-card hover:border-line-hover hover:shadow-card-raised relative grid gap-3 rounded-xl border p-6 transition-[box-shadow,border-color] sm:p-7">
-                      <p className="text-faint font-mono text-[13px]">
+                      <p className="text-faint text-meta font-mono">
                         <time dateTime={article.publishedAt}>
                           {formatDate(article.publishedAt, lang)}
                         </time>
                         {" · "}
                         {t.minutes(article.readingMinutes)}
                       </p>
-                      <h2 className="text-[21px] leading-[1.3] font-semibold">
+                      <h2 className="text-card-title leading-[1.3] font-semibold">
                         <a
                           href={paths.article(lang, c.slug)}
                           className="after:absolute after:inset-0 after:rounded-xl"
@@ -196,8 +186,8 @@ export function ArticlesIndexPage({ lang }: { lang: Lang }) {
                           {c.title}
                         </a>
                       </h2>
-                      <p className="text-muted text-[15.5px] leading-[1.65]">{c.description}</p>
-                      <p className="text-accent text-[15px] font-medium">
+                      <p className="text-muted text-body leading-[1.65]">{c.description}</p>
+                      <p className="text-accent text-body-sm font-medium">
                         {t.read} <span aria-hidden>→</span>
                       </p>
                     </article>

@@ -29,10 +29,10 @@ export function ProjectCard({
   return (
     <article className="bg-surface border-line-strong shadow-card hover:border-line-hover hover:shadow-card-raised relative flex h-full flex-col gap-3.5 rounded-xl border p-6 transition-[box-shadow,border-color] sm:p-[26px]">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <p className="text-faint font-mono text-[13px]">{content.dates}</p>
+        <p className="text-faint text-meta font-mono">{content.dates}</p>
         {project.status ? <StatusBadge status={project.status} lang={lang} /> : null}
       </div>
-      <h3 className="text-[22px] font-semibold">
+      <h3 className="text-card-title font-semibold">
         <a href={href} className="after:absolute after:inset-0 after:rounded-xl">
           {content.title}
         </a>
@@ -46,7 +46,7 @@ export function ProjectCard({
         className="gap-1.5"
       />
       <div className="mt-auto flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pt-1">
-        <p aria-hidden className="text-accent text-[15px] font-medium">
+        <p aria-hidden className="text-accent text-body-sm font-medium">
           {t.readCaseStudy} →
         </p>
         <ProjectLinks

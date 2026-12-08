@@ -37,7 +37,7 @@ export function SiteHeader({
         >
           <ul
             role="list"
-            className="flex items-center justify-between gap-3 text-[13px] sm:justify-start sm:gap-[22px] sm:text-sm"
+            className="text-meta flex items-center justify-between gap-3 sm:justify-start sm:gap-[22px] sm:text-sm"
           >
             {navLinks[lang].map((link) => (
               <li key={link.href}>
@@ -49,7 +49,7 @@ export function SiteHeader({
           </ul>
         </nav>
         <div className="flex items-center gap-2.5 sm:gap-[18px]">
-          <ButtonLink href={contact} variant="pill" className="text-[13px] sm:text-sm">
+          <ButtonLink href={contact} variant="pill" className="text-meta sm:text-sm">
             {t.contact}
           </ButtonLink>
           {alternates ? <LangSwitcher lang={lang} alternates={alternates} /> : null}

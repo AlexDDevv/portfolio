@@ -39,7 +39,7 @@ export function Gallery({
                   className="aspect-[16/10] w-full object-cover object-top"
                 />
               </button>
-              <figcaption className="text-muted text-[14px] leading-[1.6]">
+              <figcaption className="text-muted text-sm leading-[1.6]">
                 <span className="text-cream font-medium">{item.caption}</span>
                 {item.description ? ` · ${item.description}` : null}
               </figcaption>

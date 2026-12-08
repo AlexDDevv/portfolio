@@ -8,7 +8,7 @@ function Tag({ children, muted = false }: { children: ReactNode; muted?: boolean
       {children}
     </span>
   ) : (
-    <span className="border-line-strong text-muted rounded-md border px-3 py-1.5 font-mono text-[12.5px]">
+    <span className="border-line-strong text-muted text-tag rounded-md border px-3 py-1.5 font-mono">
       {children}
     </span>
   )
