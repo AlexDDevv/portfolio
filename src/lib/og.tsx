@@ -4,7 +4,7 @@ export const ogSize = { width: 1200, height: 630 }
 
 /**
  * Image Open Graph aux couleurs du site : surtitre, titre, sous-titre et pied.
- * Partagée par l'accueil, /parcours et les études de cas.
+ * Partagée par l'accueil, les études de cas et les articles.
  */
 export function renderOgImage({
   kicker,

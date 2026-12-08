@@ -7,7 +7,6 @@ import { Gallery } from "@/components/ui/gallery"
 import { ProjectLinks } from "@/components/ui/project-links"
 import { CardGrid, Container, Eyebrow } from "@/components/ui/section"
 import { StatusBadge } from "@/components/ui/status-badge"
-import { WithTodos } from "@/components/ui/todo"
 import { paths, ui, type Lang } from "@/content/i18n"
 import { projects } from "@/content/projects"
 import { buildProjectStructuredData } from "@/lib/structured-data"
@@ -33,12 +32,7 @@ export function ProjectPage({ project, lang }: { project: Project; lang: Lang })
       title: t.work,
       content: (
         <div className="grid gap-10">
-          <ArrowList
-            items={c.work}
-            render={(item) => <WithTodos text={item} />}
-            className="gap-3.5"
-            itemClassName="text-body leading-[1.7]"
-          />
+          <ArrowList items={c.work} className="gap-3.5" itemClassName="text-body leading-[1.7]" />
           {c.technical.length > 0 ? (
             <div className="grid gap-5">
               <h3 className="text-heading-sm font-semibold">{t.technical}</h3>
@@ -153,7 +147,7 @@ function Paragraphs({ items }: { items: string[] }) {
     <div className="grid gap-4">
       {items.map((text) => (
         <p key={text} className="text-muted text-body-lg leading-[1.7]">
-          <WithTodos text={text} />
+          {text}
         </p>
       ))}
     </div>

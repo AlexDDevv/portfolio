@@ -5,7 +5,7 @@ import { nuitDEncre } from "./nuit-d-encre"
 
 /**
  * Source unique des études de cas, dans l'ordre d'affichage.
- * Utilisée par l'accueil, /parcours, les pages projet, le sitemap et le JSON-LD.
+ * Utilisée par l'accueil, les pages projet, le sitemap et le JSON-LD.
  */
 export const projects: Project[] = [likewatt, nuitDEncre, grindrise]
 
