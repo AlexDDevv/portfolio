@@ -1,18 +1,17 @@
-import { EB_Garamond } from "next/font/google"
-import Image from "next/image"
 import type { ReactNode } from "react"
 import { PageShell } from "@/components/page-shell"
 import { ProjectCard } from "@/components/project-card"
 import { StructuredData } from "@/components/structured-data"
 import { ArrowList } from "@/components/ui/arrow-list"
 import { TagList } from "@/components/ui/card"
-import { cardShell } from "@/components/ui/card-shell"
 import { Gallery } from "@/components/ui/gallery"
+import { ProjectCover } from "@/components/ui/project-cover"
 import { ProjectLinks } from "@/components/ui/project-links"
 import { CardGrid, Container, Eyebrow } from "@/components/ui/section"
 import { StatusBadge } from "@/components/ui/status-badge"
 import { paths, ui } from "@/content/i18n"
 import { projects } from "@/content/projects"
+import { ebGaramond } from "@/lib/fonts"
 import { buildProjectStructuredData } from "@/lib/structured-data"
 import { cn } from "@/lib/utils"
 import type {
@@ -22,18 +21,7 @@ import type {
   ProjectTitleFont,
 } from "@/types"
 
-/**
- * Clin d'œil : le titre d'une étude de cas peut reprendre la police du projet
- * (EB Garamond pour Nuit d'Encre). Chargée sans préchargement : seules les
- * pages qui l'emploient la téléchargent.
- */
-const ebGaramond = EB_Garamond({
-  subsets: ["latin"],
-  weight: "500",
-  display: "swap",
-  preload: false,
-})
-
+/** Clin d'œil : le titre d'une étude de cas peut reprendre la police de son projet. */
 const titleFonts: Record<ProjectTitleFont, string> = {
   garamond: cn(ebGaramond.className, "font-medium tracking-[-0.01em]"),
 }
@@ -130,14 +118,8 @@ export function ProjectPage({ project, lang }: ProjectPageProps) {
               </div>
               <p className="text-lead max-w-[44ch] text-pretty">{c.summary}</p>
               <ProjectLinks repo={project.repo} demo={project.demo} lang={lang} />
-              {project.cover ? (
-                <Image
-                  src={project.cover}
-                  alt={c.coverAlt ?? ""}
-                  priority
-                  sizes="(max-width: 1080px) 100vw, 1032px"
-                  className={cn(cardShell, "mt-6 h-auto w-full")}
-                />
+              {project.cover && c.cover ? (
+                <ProjectCover image={project.cover} alt={c.cover.alt} caption={c.cover.caption} />
               ) : null}
             </Container>
           </header>

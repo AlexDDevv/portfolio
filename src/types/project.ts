@@ -34,8 +34,8 @@ export type ProjectContent = {
   gallery: GalleryItem[]
   /** Ce que le projet démontre : affiché sur la carte de l'accueil. */
   highlights?: string[]
-  /** Description de la couverture, si le projet en a une. */
-  coverAlt?: string
+  /** Couverture : description de l'image et légende affichée dessous. */
+  cover?: { alt: string; caption: string }
 }
 
 /** Police du titre de l'étude de cas, empruntée au projet. Absente = police du site. */
@@ -52,7 +52,7 @@ export type Project = {
   /** Liens Code / Démo : une chaîne vide masque le lien. */
   repo?: string
   demo?: string
-  /** Capture en tête de l'étude de cas, sous le résumé. */
+  /** Capture mise en scène en tête de l'étude de cas, sous le résumé. */
   cover?: StaticImageData
   titleFont?: ProjectTitleFont
   content: Record<Lang, ProjectContent>
@@ -85,3 +85,9 @@ export type GalleryProps = {
 export type ParagraphsProps = { items: string[] }
 
 export type LabelledListProps = { entries: LabelledEntry[] }
+
+export type ProjectCoverProps = {
+  image: StaticImageData
+  alt: string
+  caption: string
+}

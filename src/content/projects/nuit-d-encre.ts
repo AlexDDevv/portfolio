@@ -52,8 +52,10 @@ export const nuitDEncre: Project = {
   content: {
     fr: {
       title: "Nuit d'Encre",
-      coverAlt:
-        "Quatre écrans du bilan de l'année 2026 de Nuit d'Encre : l'année en grand, les livres lus mois après mois, le coup de cœur (Le Petit Prince) et le récapitulatif chiffré.",
+      cover: {
+        alt: "Quatre écrans du bilan de l'année 2026 de Nuit d'Encre : l'année en grand, les livres lus mois après mois, le coup de cœur (Le Petit Prince) et le récapitulatif chiffré.",
+        caption: "Le bilan de l'année, ouvert chaque 1er décembre.",
+      },
       summary:
         "Plateforme sociale de lecture menée seul de la base de données à la production : bibliothèque, carnet de lecture, citations, listes, bilan de l'année, fil d'activité et gamification, avec les exigences d'un vrai produit en sécurité, RGPD, accessibilité et déploiement.",
       dates: "2024 → aujourd'hui",
@@ -225,8 +227,10 @@ export const nuitDEncre: Project = {
     },
     en: {
       title: "Nuit d'Encre",
-      coverAlt:
-        "Four screens from the Nuit d'Encre 2026 year in review: the year in large type, books read month by month, the favourite of the year (Le Petit Prince) and the summary in figures.",
+      cover: {
+        alt: "Four screens from the Nuit d'Encre 2026 year in review: the year in large type, books read month by month, the favourite of the year (Le Petit Prince) and the summary in figures.",
+        caption: "The year in review, opening every 1 December.",
+      },
       summary:
         "A social reading platform I built on my own, from the database to production: library, reading journal, quotes, lists, year in review, activity feed and gamification, held to the standards of a real product in security, GDPR, accessibility and deployment.",
       dates: "2024 → present",
