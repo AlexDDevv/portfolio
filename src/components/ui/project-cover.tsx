@@ -38,7 +38,7 @@ export function ProjectCover({ screens, alts, caption }: ProjectCoverProps) {
       <figcaption
         className={cn(
           ebGaramond.className,
-          "cover-caption relative py-6 pl-[18%] text-center text-lg text-balance italic sm:text-xl"
+          "cover-caption relative py-6 pl-[18%] text-center text-lg text-balance italic sm:text-xl lg:-mr-6 lg:text-lg lg:whitespace-nowrap xl:-mr-16 xl:text-xl"
         )}
       >
         {caption}
