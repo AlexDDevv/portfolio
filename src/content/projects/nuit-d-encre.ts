@@ -1,4 +1,7 @@
 import bilan from "@/assets/projets/nuit-d-encre/bilan.png"
+import bilanCoupDeCoeur from "@/assets/projets/nuit-d-encre/bilan-coup-de-coeur.webp"
+import bilanOuverture from "@/assets/projets/nuit-d-encre/bilan-ouverture.webp"
+import bilanRecap from "@/assets/projets/nuit-d-encre/bilan-recap.webp"
 import bibliotheque from "@/assets/projets/nuit-d-encre/bibliotheque.png"
 import citations from "@/assets/projets/nuit-d-encre/citations.png"
 import classement from "@/assets/projets/nuit-d-encre/classement.png"
@@ -47,13 +50,17 @@ export const nuitDEncre: Project = {
   updatedAt: "2026-12-07",
   repo: "https://github.com/AlexDDevv/Nuit-d-Encre",
   demo: "https://nuitdencre.fr/",
-  cover: bilan,
+  cover: [bilanOuverture, bilanCoupDeCoeur, bilanRecap],
   titleFont: "garamond",
   content: {
     fr: {
       title: "Nuit d'Encre",
       cover: {
-        alt: "Quatre écrans du bilan de l'année 2026 de Nuit d'Encre : l'année en grand, les livres lus mois après mois, le coup de cœur (Le Petit Prince) et le récapitulatif chiffré.",
+        alts: [
+          "Ouverture du bilan : « Votre année 2026 ».",
+          "Coup de cœur de l'année : Le Petit Prince, noté cinq étoiles.",
+          "Récapitulatif : 6 livres, 15 jours de lecture, 2 212 pages, 4 critiques, 3 citations, 2 listes, avec les boutons pour télécharger l'image et partager le lien.",
+        ],
         caption: "Le bilan de l'année, ouvert chaque 1er décembre.",
       },
       summary:
@@ -228,7 +235,11 @@ export const nuitDEncre: Project = {
     en: {
       title: "Nuit d'Encre",
       cover: {
-        alt: "Four screens from the Nuit d'Encre 2026 year in review: the year in large type, books read month by month, the favourite of the year (Le Petit Prince) and the summary in figures.",
+        alts: [
+          "Opening of the year in review: “Votre année 2026” (your year 2026).",
+          "Favourite of the year: Le Petit Prince, rated five stars.",
+          "Summary: 6 books, 15 reading days, 2,212 pages, 4 reviews, 3 quotes, 2 lists, with buttons to download the image and share the link.",
+        ],
         caption: "The year in review, opening every 1 December.",
       },
       summary:

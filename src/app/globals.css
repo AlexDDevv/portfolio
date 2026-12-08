@@ -213,27 +213,21 @@ body {
 
 /*
  * Couverture d'étude de cas (ProjectCover) : une fenêtre sur l'app de nuit,
- * identique dans les deux thèmes. Le fond reprend le ton des bords de la
- * capture (#262422) et le halo l'or des titres de Nuit d'Encre : couleurs
+ * identique dans les deux thèmes. Le fond reprend le ton du bilan (#262422) et le halo l'or des titres de Nuit d'Encre : couleurs
  * d'illustration, pas des rôles du site.
  */
 @utility cover-stage {
   background:
     radial-gradient(ellipse 65% 55% at 50% 0%, hsl(43 59% 81% / 0.11), transparent 70%), #262422;
   box-shadow: inset 0 0 0 1px hsl(43 59% 81% / 0.08);
-
-  /* Bord à bord en mobile : le filet doré soulignerait les bords de l'écran. */
-  @media (width < 40rem) {
-    box-shadow: none;
-  }
 }
 
-/* Bords de l'image fondus dans le panneau : plus de rectangle visible. */
-@utility cover-fade {
-  mask-image:
-    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
-    linear-gradient(to bottom, transparent, #000 8%, #000 80%, transparent);
-  mask-composite: intersect;
+/* Écran posé sur le panneau : coins de téléphone, filet doré, ombre portée. */
+@utility cover-screen {
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 1px hsl(43 59% 81% / 0.18),
+    0 30px 60px -24px rgb(0 0 0 / 0.75);
 }
 
 /* Légende dorée, lisible sur le panneau (10:1). */

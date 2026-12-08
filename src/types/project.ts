@@ -34,8 +34,8 @@ export type ProjectContent = {
   gallery: GalleryItem[]
   /** Ce que le projet démontre : affiché sur la carte de l'accueil. */
   highlights?: string[]
-  /** Couverture : description de l'image et légende affichée dessous. */
-  cover?: { alt: string; caption: string }
+  /** Couverture : description de chaque écran (ordre de `Project.cover`) et légende. */
+  cover?: { alts: CoverTriple<string>; caption: string }
 }
 
 /** Police du titre de l'étude de cas, empruntée au projet. Absente = police du site. */
@@ -52,8 +52,8 @@ export type Project = {
   /** Liens Code / Démo : une chaîne vide masque le lien. */
   repo?: string
   demo?: string
-  /** Capture mise en scène en tête de l'étude de cas, sous le résumé. */
-  cover?: StaticImageData
+  /** Trois écrans en éventail à côté du titre, dans l'ordre du récit. */
+  cover?: CoverTriple<StaticImageData>
   titleFont?: ProjectTitleFont
   content: Record<Lang, ProjectContent>
 }
@@ -86,8 +86,14 @@ export type ParagraphsProps = { items: string[] }
 
 export type LabelledListProps = { entries: LabelledEntry[] }
 
+/**
+ * Trois écrans d'une couverture, dans l'ordre du récit : le premier part à
+ * gauche, le deuxième à droite, le dernier au centre, au-dessus des deux autres.
+ */
+export type CoverTriple<T> = readonly [T, T, T]
+
 export type ProjectCoverProps = {
-  image: StaticImageData
-  alt: string
+  screens: CoverTriple<StaticImageData>
+  alts: CoverTriple<string>
   caption: string
 }

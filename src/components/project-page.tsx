@@ -100,26 +100,37 @@ export function ProjectPage({ project, lang }: ProjectPageProps) {
         }}
       >
         <article aria-labelledby="project-title">
-          <header>
-            <Container className="grid gap-6 py-20 sm:py-24">
-              <Eyebrow>{t.caseStudy}</Eyebrow>
-              <h1
-                id="project-title"
-                className={cn(
-                  "heading-display",
-                  project.titleFont && titleFonts[project.titleFont]
-                )}
-              >
-                {c.title}
-              </h1>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <p className="text-accent text-body-sm tracking-mono font-mono">{c.dates}</p>
-                {project.status ? <StatusBadge status={project.status} lang={lang} /> : null}
+          <header className="overflow-x-clip">
+            <Container
+              className={cn(
+                "grid gap-x-12 gap-y-14 py-20 sm:py-24",
+                project.cover && "lg:grid-cols-2 lg:items-center"
+              )}
+            >
+              <div className="grid content-start gap-6">
+                <Eyebrow>{t.caseStudy}</Eyebrow>
+                <h1
+                  id="project-title"
+                  className={cn(
+                    "heading-display",
+                    project.titleFont && titleFonts[project.titleFont]
+                  )}
+                >
+                  {c.title}
+                </h1>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <p className="text-accent text-body-sm tracking-mono font-mono">{c.dates}</p>
+                  {project.status ? <StatusBadge status={project.status} lang={lang} /> : null}
+                </div>
+                <p className="text-lead max-w-[44ch] text-pretty">{c.summary}</p>
+                <ProjectLinks repo={project.repo} demo={project.demo} lang={lang} />
               </div>
-              <p className="text-lead max-w-[44ch] text-pretty">{c.summary}</p>
-              <ProjectLinks repo={project.repo} demo={project.demo} lang={lang} />
               {project.cover && c.cover ? (
-                <ProjectCover image={project.cover} alt={c.cover.alt} caption={c.cover.caption} />
+                <ProjectCover
+                  screens={project.cover}
+                  alts={c.cover.alts}
+                  caption={c.cover.caption}
+                />
               ) : null}
             </Container>
           </header>
