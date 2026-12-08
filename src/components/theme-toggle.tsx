@@ -48,7 +48,6 @@ export function ThemeToggle({ lang = "fr" }: { lang?: Lang }) {
       type="button"
       onClick={toggle}
       aria-label={label}
-      title={label}
       className="border-line-strong text-subtle hover:text-cream hover:border-line-hover grid size-9 shrink-0 place-items-center rounded-lg border transition-colors"
     >
       {/* Les deux icônes sont rendues, seule celle du thème courant est visible :

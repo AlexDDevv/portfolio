@@ -24,6 +24,7 @@ export function Gallery({
     <ul role="list" className="grid gap-6 sm:grid-cols-2">
       {items.map((item, i) => {
         const id = `${idPrefix}-${i}`
+        // Agrandie, l'image est seule à l'écran : sa description reprend la légende.
         const alt = item.description ? `${item.caption}. ${item.description}` : item.caption
         return (
           <li key={id}>
@@ -34,9 +35,10 @@ export function Gallery({
                 aria-label={t.enlarge(item.caption)}
                 className={cn(interactiveCardShell, "block cursor-zoom-in overflow-hidden")}
               >
+                {/* Vignette sans alt : le bouton porte son nom, la légende juste dessous la décrit. */}
                 <Image
                   src={item.image}
-                  alt={alt}
+                  alt=""
                   sizes="(max-width: 640px) 100vw, 420px"
                   className="aspect-[16/10] w-full object-cover object-top"
                 />
