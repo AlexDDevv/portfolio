@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next"
-import { articles } from "@/content/articles"
 import { htmlLang, paths } from "@/content/i18n"
 import { profileUpdatedAt } from "@/content/profile"
 import { projects } from "@/content/projects"
@@ -33,17 +32,6 @@ function bilingual(
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...bilingual(paths.home, 1, profileUpdatedAt),
-    ...bilingual(paths.articles, 0.6, articles[0]?.updatedAt ?? profileUpdatedAt),
-    ...articles.flatMap((article) =>
-      bilingual(
-        {
-          fr: paths.article("fr", article.content.fr.slug),
-          en: paths.article("en", article.content.en.slug),
-        },
-        0.6,
-        article.updatedAt
-      )
-    ),
     ...projects.flatMap((project) =>
       bilingual(
         { fr: paths.project("fr", project.slug), en: paths.project("en", project.slug) },

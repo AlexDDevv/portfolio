@@ -29,13 +29,11 @@ export const navLinks = {
     { href: "/#projets", label: "Projets" },
     { href: "/#experiences", label: "Expériences" },
     { href: "/#formations", label: "Formations" },
-    { href: "/articles", label: "Articles" },
   ],
   en: [
     { href: "/en#projects", label: "Projects" },
     { href: "/en#experience", label: "Experience" },
     { href: "/en#education", label: "Education" },
-    { href: "/en/articles", label: "Articles" },
   ],
 } as const satisfies Record<"fr" | "en", NavLink[]>
 

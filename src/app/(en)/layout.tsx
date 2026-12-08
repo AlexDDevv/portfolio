@@ -5,7 +5,7 @@ import type { ChildrenProps } from "@/types"
 
 export { viewport } from "@/lib/metadata"
 
-/** Root layout anglais : accueil /en, études de cas et articles EN. */
+/** Root layout anglais : accueil /en, études de cas EN. */
 export const metadata: Metadata = {
   ...baseMetadata,
   description:

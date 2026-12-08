@@ -44,11 +44,6 @@ export function SiteFooter({ lang = "fr" }: OptionalLangProps) {
 
           <Column id="footer-site" title={heading[lang].site}>
             <li>
-              <TextLink href={paths.articles[lang]} tone="subtle">
-                {t.articles}
-              </TextLink>
-            </li>
-            <li>
               <TextLink href={cvPaths[lang]} tone="subtle">
                 {lang === "fr" ? "CV (PDF)" : "Resume (PDF)"}
               </TextLink>

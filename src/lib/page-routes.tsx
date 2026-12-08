@@ -1,8 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { ArticlePage, articleAlternates } from "@/components/article-page"
 import { ProjectPage } from "@/components/project-page"
-import { articles, getArticle } from "@/content/articles"
 import { paths, type Lang } from "@/content/i18n"
 import { getProject, projects } from "@/content/projects"
 import { pageMetadata } from "@/lib/metadata"
@@ -66,47 +64,3 @@ export function projectOgRoute(lang: Lang) {
   }
 }
 
-/** Article : /articles/[slug] et /en/articles/[slug]. */
-export function articleRoute(lang: Lang) {
-  return {
-    generateStaticParams: () => articles.map((article) => ({ slug: article.content[lang].slug })),
-
-    async generateMetadata({ params }: SlugParams): Promise<Metadata> {
-      const article = getArticle(lang, (await params).slug)
-      if (!article) return {}
-      const c = article.content[lang]
-      return pageMetadata({
-        lang,
-        title: c.metaTitle,
-        absoluteTitle: true,
-        description: c.description,
-        alternates: articleAlternates(article),
-        type: "article",
-      })
-    },
-
-    async Page({ params }: SlugParams) {
-      const article = getArticle(lang, (await params).slug)
-      if (!article) notFound()
-      return <ArticlePage article={article} lang={lang} />
-    },
-  }
-}
-
-/** Image Open Graph d'un article. */
-export function articleOgRoute(lang: Lang) {
-  return {
-    alt: "Article · Alexis Delporte",
-    generateStaticParams: () => articles.map((article) => ({ slug: article.content[lang].slug })),
-
-    async Image({ params }: SlugParams) {
-      const c = getArticle(lang, (await params).slug)?.content[lang]
-      return renderOgImage({
-        kicker: "Article · Alexis Delporte",
-        title: c?.keywords.slice(1, 3).join(" · ") ?? "Article",
-        subtitle: c?.title ?? "",
-        footer: "alexisdelporte.dev",
-      })
-    },
-  }
-}

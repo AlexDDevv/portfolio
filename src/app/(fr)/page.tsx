@@ -8,7 +8,7 @@ export const metadata = pageMetadata({
   title: `${site.name}, développeur full-stack React / TypeScript / NestJS`,
   absoluteTitle: true,
   description:
-    "Portfolio et CV d'Alexis Delporte, développeur full-stack React, TypeScript et NestJS basé près de Lyon : projets, études de cas, expériences, formations et articles techniques.",
+    "Portfolio et CV d'Alexis Delporte, développeur full-stack React, TypeScript et NestJS basé près de Lyon : projets, études de cas, expériences et formations.",
   keywords: [
     "développeur full-stack",
     "développeur React TypeScript",

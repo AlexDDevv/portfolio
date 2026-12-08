@@ -1,4 +1,3 @@
-import { articles } from "@/content/articles"
 import { paths, type Lang } from "@/content/i18n"
 import { cvPaths, profile } from "@/content/profile"
 import { projects } from "@/content/projects"
@@ -10,7 +9,6 @@ export const dynamic = "force-static"
 const heading = {
   fr: {
     projects: "Projets et études de cas",
-    articles: "Articles",
     links: "Liens",
     colon: " : ",
     home: "Portfolio, expériences et formations",
@@ -18,7 +16,6 @@ const heading = {
   },
   en: {
     projects: "Projects and case studies (English)",
-    articles: "Articles (English)",
     links: "Links (English)",
     colon: ": ",
     home: "Portfolio, experience and education",
@@ -38,12 +35,6 @@ function section(lang: Lang) {
       (project) =>
         `- [${project.content[lang].title}](${site.url}${paths.project(lang, project.slug)})${t.colon}${project.content[lang].summary}`
     ),
-    "",
-    `## ${t.articles}`,
-    ...articles.map((article) => {
-      const ac = article.content[lang]
-      return `- [${ac.title}](${site.url}${paths.article(lang, ac.slug)})${t.colon}${ac.description}`
-    }),
     "",
     `## ${t.links}`,
     `- [${t.home}](${site.url}${paths.home[lang]})`,

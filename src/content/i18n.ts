@@ -11,9 +11,6 @@ export const paths = {
   legal: { fr: "/mentions-legales", en: "/en/legal-notice" } satisfies Record<Lang, string>,
   project: (lang: Lang, slug: string) =>
     lang === "fr" ? `/projets/${slug}` : `/en/projects/${slug}`,
-  articles: { fr: "/articles", en: "/en/articles" } satisfies Record<Lang, string>,
-  article: (lang: Lang, slug: string) =>
-    lang === "fr" ? `/articles/${slug}` : `/en/articles/${slug}`,
 }
 
 /** Équivalent d'une page dans chaque langue, pour les hreflang et le sélecteur FR · EN. */
@@ -54,7 +51,6 @@ export const ui = {
       toDark: "Activer le thème sombre",
     },
     legal: "Mentions légales",
-    articles: "Articles",
   },
   en: {
     skipLink: "Skip to content",
@@ -91,7 +87,6 @@ export const ui = {
       toDark: "Switch to dark theme",
     },
     legal: "Legal notice",
-    articles: "Articles",
   },
 } as const
 

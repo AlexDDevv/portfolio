@@ -26,11 +26,6 @@ export default function GlobalNotFound() {
                 Accueil
               </TextLink>
             </li>
-            <li>
-              <TextLink href={paths.articles.fr} arrow>
-                Articles
-              </TextLink>
-            </li>
             <li lang="en">
               <TextLink href={paths.home.en} arrow lang="en">
                 Home (EN)

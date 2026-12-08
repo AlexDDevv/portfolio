@@ -1,8 +1,8 @@
 # alexisdelporte.dev
 
 Portfolio et CV d'Alexis Delporte, développeur full-stack React / TypeScript / NestJS
-basé à Francheville, près de Lyon : projets, études de cas, parcours, CV et articles
-techniques, en français et en anglais.
+basé à Francheville, près de Lyon : projets, études de cas, parcours et CV,
+en français et en anglais.
 
 Le design suit la maquette Claude Design « Alexis Delporte, Landing » : palette
 warm-dark, accent ambre, typographie IBM Plex.
@@ -55,12 +55,10 @@ src/
 │   ├── (fr)/                    # Root layout FR (<html lang="fr-FR">)
 │   │   ├── page.tsx             #   Accueil : projets, parcours, CV, contact
 │   │   ├── projets/[slug]/      #   Études de cas FR
-│   │   ├── articles/            #   Articles techniques FR
 │   │   └── mentions-legales/
 │   ├── (en)/en/                 # Root layout EN (<html lang="en-US">)
 │   │   ├── page.tsx             #   Accueil EN
 │   │   ├── projects/[slug]/     #   Études de cas EN
-│   │   ├── articles/            #   Articles techniques EN
 │   │   └── legal-notice/        #   Mentions légales EN
 │   ├── global-not-found.tsx     # 404 commune aux deux root layouts
 │   ├── opengraph-image.tsx      # og:image (une par page, via src/lib/og.tsx)
@@ -68,7 +66,6 @@ src/
 ├── content/                     # Source unique des contenus
 │   ├── projects/*.ts            #   Une étude de cas par fichier, FR + EN
 │   ├── profile.ts               #   Accueil : intro, expériences, formations, contact, CV
-│   ├── articles.ts              #   Articles techniques FR + EN
 │   └── i18n.ts                  #   Langues, chemins, libellés d'interface
 ├── components/
 │   ├── home-page.tsx            # Gabarit de l'accueil (/ et /en)
@@ -102,8 +99,7 @@ Lighthouse sur le build de production :
   Open Graph et Twitter Card.
 - `og:image` générée à la volée par `ImageResponse` : rien à maintenir à la main.
 - Données structurées Schema.org (`src/lib/structured-data.ts`) : `ProfilePage`,
-  `Person`, `WebSite`, un `CreativeWork` par étude de cas et un `BlogPosting` par
-  article.
+  `Person`, `WebSite`, un `CreativeWork` par étude de cas.
 - Les anciennes URL (page parcours, pages service) redirigent en 308 vers
   l'accueil de leur langue (`next.config.ts`).
 - `sitemap.xml` et `robots.txt` générés, un seul `h1`, hiérarchie de titres linéaire.
