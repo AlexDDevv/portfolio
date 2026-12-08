@@ -1,5 +1,6 @@
 import { TextLink } from "@/components/ui/text-link"
 import { ui, type Lang } from "@/content/i18n"
+import { cn } from "@/lib/utils"
 
 /**
  * Liens Code / Démo d'un projet. Une URL vide ou absente masque le lien ;
@@ -9,7 +10,7 @@ export function ProjectLinks({
   repo,
   demo,
   lang,
-  className = "",
+  className,
 }: {
   repo?: string
   demo?: string
@@ -24,7 +25,7 @@ export function ProjectLinks({
   if (links.length === 0) return null
 
   return (
-    <ul role="list" className={`flex flex-wrap gap-x-5 gap-y-2 ${className}`}>
+    <ul role="list" className={cn("flex flex-wrap gap-x-5 gap-y-2", className)}>
       {links.map((link) => (
         <li key={link.label}>
           <TextLink href={link.href} external arrow lang={lang} className="text-[15px] font-medium">

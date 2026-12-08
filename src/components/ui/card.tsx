@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { cn } from "@/lib/utils"
 
 /** Étiquette monospace de la stack technique. `muted` pour la variante sur fond plein. */
 function Tag({ children, muted = false }: { children: ReactNode; muted?: boolean }) {
@@ -18,7 +19,7 @@ export function TagList({
   items,
   muted = false,
   label,
-  className = "",
+  className,
 }: {
   items: readonly string[]
   muted?: boolean
@@ -27,7 +28,7 @@ export function TagList({
   className?: string
 }) {
   return (
-    <ul role="list" aria-label={label} className={`flex flex-wrap gap-2 ${className}`}>
+    <ul role="list" aria-label={label} className={cn("flex flex-wrap gap-2", className)}>
       {items.map((item) => (
         <li key={item}>
           <Tag muted={muted}>{item}</Tag>

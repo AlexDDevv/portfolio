@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { ui, type Lang } from "@/content/i18n"
+import { cn } from "@/lib/utils"
 
 type TextLinkProps = {
   href: string
@@ -26,14 +27,14 @@ export function TextLink({
   tone = "accent",
   external = false,
   arrow = false,
-  className = "",
+  className,
   lang = "fr",
 }: TextLinkProps) {
   return (
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`${tones[tone]} transition-colors ${className}`}
+      className={cn(tones[tone], "transition-colors", className)}
     >
       {children}
       {arrow ? <span aria-hidden> →</span> : null}

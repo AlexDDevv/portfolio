@@ -9,6 +9,7 @@ import { contactItems, cvPaths, profile, type TimelineItem } from "@/content/pro
 import { getProject, projects } from "@/content/projects"
 import { site } from "@/lib/site"
 import { buildHomeStructuredData } from "@/lib/structured-data"
+import { cn } from "@/lib/utils"
 
 /**
  * Accueil (/ et /en) : portfolio et CV. Les projets d'abord, puis le parcours
@@ -113,7 +114,7 @@ const en = {
 function ContactLinks({
   lang,
   detailed = false,
-  className = "",
+  className,
 }: {
   lang: Lang
   detailed?: boolean
@@ -123,7 +124,7 @@ function ContactLinks({
 
   if (!detailed) {
     return (
-      <ul role="list" className={`flex flex-wrap gap-x-6 gap-y-2 ${className}`}>
+      <ul role="list" className={cn("flex flex-wrap gap-x-6 gap-y-2", className)}>
         {items.map((item) => (
           <li key={item.label}>
             <TextLink
@@ -141,7 +142,7 @@ function ContactLinks({
   }
 
   return (
-    <ul role="list" className={`grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3 ${className}`}>
+    <ul role="list" className={cn("grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3", className)}>
       {items.map((item) => (
         <li key={item.label}>
           <a

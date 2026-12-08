@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { ui, type Lang } from "@/content/i18n"
 import { THEME_KEY, type Theme } from "@/lib/theme"
+import { cn } from "@/lib/utils"
 
 /** Lit le thème effectivement appliqué : choix explicite, sinon préférence système. */
 function readTheme(): Theme {
@@ -67,7 +68,7 @@ function SunIcon({ className = "" }: { className?: string }) {
       stroke="currentColor"
       strokeWidth="1.7"
       strokeLinecap="round"
-      className={`size-[18px] ${className}`}
+      className={cn("size-[18px]", className)}
     >
       <circle cx="12" cy="12" r="4" />
       <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" />
@@ -85,7 +86,7 @@ function MoonIcon({ className = "" }: { className?: string }) {
       strokeWidth="1.7"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`size-[18px] ${className}`}
+      className={cn("size-[18px]", className)}
     >
       <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" />
     </svg>

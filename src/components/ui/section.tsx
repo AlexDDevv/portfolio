@@ -1,14 +1,9 @@
 import type { ReactNode } from "react"
+import { cn } from "@/lib/utils"
 
 /** Conteneur centré partagé par toutes les sections (max-width 1080px de la maquette). */
-export function Container({
-  children,
-  className = "",
-}: {
-  children: ReactNode
-  className?: string
-}) {
-  return <div className={`mx-auto w-full max-w-[1080px] px-6 ${className}`}>{children}</div>
+export function Container({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn("mx-auto w-full max-w-[1080px] px-6", className)}>{children}</div>
 }
 
 /** Numéro + libellé en monospace au-dessus d'un titre, ex. « 01 · Ce que je propose ». */
@@ -18,7 +13,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 
 /** Paragraphe de corps de carte, à la taille et l'interlignage de la maquette. */
 export function Body({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <p className={`text-muted text-[15.5px] leading-[1.65] ${className}`}>{children}</p>
+  return <p className={cn("text-muted text-[15.5px] leading-[1.65]", className)}>{children}</p>
 }
 
 /**
@@ -29,7 +24,7 @@ export function Body({ children, className = "" }: { children: ReactNode; classN
 export function CardGrid({
   children,
   columns = 3,
-  className = "",
+  className,
 }: {
   children: ReactNode
   columns?: 2 | 3 | 4
@@ -41,7 +36,7 @@ export function CardGrid({
     4: "sm:grid-cols-2 lg:grid-cols-4",
   }
   return (
-    <ul role="list" className={`grid gap-[18px] ${wide[columns]} ${className}`}>
+    <ul role="list" className={cn("grid gap-[18px]", wide[columns], className)}>
       {children}
     </ul>
   )
@@ -71,7 +66,7 @@ export function Section({ id, eyebrow, title, intro, children, alt = false }: Se
     <section
       id={id}
       aria-labelledby={titleId}
-      className={`border-line border-t ${alt ? "bg-ink-alt" : ""}`}
+      className={cn("border-line border-t", alt && "bg-ink-alt")}
     >
       <Container className="py-16 sm:py-20">
         <Eyebrow>{eyebrow}</Eyebrow>

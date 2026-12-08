@@ -3,6 +3,7 @@ import type { ReactNode } from "react"
 import { htmlLang, type Lang } from "@/content/i18n"
 import { themeInitScript } from "@/lib/theme"
 import "@/app/globals.css"
+import { cn } from "@/lib/utils"
 
 const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
@@ -26,7 +27,7 @@ export function RootHtml({ lang, children }: { lang: Lang; children: ReactNode }
   return (
     <html
       lang={htmlLang[lang]}
-      className={`${plexSans.variable} ${plexMono.variable}`}
+      className={cn(plexSans.variable, plexMono.variable)}
       suppressHydrationWarning
     >
       {/* Composant de root layout : la règle ne reconnaît que les fichiers layout.tsx. */}

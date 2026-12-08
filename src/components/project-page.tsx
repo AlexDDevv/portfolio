@@ -12,6 +12,7 @@ import { paths, ui, type Lang } from "@/content/i18n"
 import { projects } from "@/content/projects"
 import { buildProjectStructuredData } from "@/lib/structured-data"
 import type { Project } from "@/types/project"
+import { cn } from "@/lib/utils"
 
 /**
  * Étude de cas : Contexte / Problème / Ce que j'ai fait / Difficultés / Résultat / Stack / Liens.
@@ -123,7 +124,7 @@ export function ProjectPage({ project, lang }: { project: Project; lang: Lang })
               key={block.id}
               id={block.id}
               aria-labelledby={`${block.id}-title`}
-              className={`border-line border-t ${i % 2 === 0 ? "bg-ink-alt" : ""}`}
+              className={cn("border-line border-t", i % 2 === 0 && "bg-ink-alt")}
             >
               <Container className="grid gap-6 py-12 sm:py-16 md:grid-cols-[220px_1fr] md:gap-12">
                 <div className="grid content-start gap-2">

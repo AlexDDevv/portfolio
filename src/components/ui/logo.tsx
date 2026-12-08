@@ -1,5 +1,6 @@
 import Image from "next/image"
 import logo from "@/assets/logo.png"
+import { cn } from "@/lib/utils"
 
 /**
  * Logo « ad. » suivi du nom en monospace. Le carré garde son fond sombre dans
@@ -30,7 +31,10 @@ export function Logo({
         style={{ width: size, height: size }}
       />
       <span
-        className={`text-subtle font-mono text-[13px] tracking-[0.06em] ${compact ? "hidden lg:inline" : ""}`}
+        className={cn(
+          "text-subtle font-mono text-[13px] tracking-[0.06em]",
+          compact && "hidden lg:inline"
+        )}
       >
         alexis<span className="text-accent">.</span>delporte
       </span>

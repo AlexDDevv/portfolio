@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react"
 import { ui, type Lang } from "@/content/i18n"
+import { cn } from "@/lib/utils"
 
 type Variant = "primary" | "outline" | "pill"
 
@@ -32,7 +33,7 @@ export function ButtonLink({
   href,
   variant = "primary",
   children,
-  className = "",
+  className,
   external = false,
   arrow = false,
   lang = "fr",
@@ -42,7 +43,7 @@ export function ButtonLink({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`${base} ${variants[variant]} ${className}`}
+      className={cn(base, variants[variant], className)}
       {...props}
     >
       {children}
