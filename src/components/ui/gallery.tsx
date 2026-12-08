@@ -10,11 +10,12 @@ import type { GalleryProps } from "@/types"
  * L'image tient dans l'écran sans défilement ; la page derrière est bloquée
  * pendant l'ouverture (globals.css).
  */
-export function Gallery({ items, lang, idPrefix }: GalleryProps) {
+export function Gallery({ items, lang, idPrefix, formatCaption }: GalleryProps) {
   const t = ui[lang]
   return (
     <ul role="list" className="grid gap-6 sm:grid-cols-2">
-      {items.map((item, i) => {
+      {items.map((raw, i) => {
+        const item = formatCaption ? { ...raw, caption: formatCaption(raw.caption) } : raw
         const id = `${idPrefix}-${i}`
         // Agrandie, l'image est seule à l'écran : sa description reprend la légende.
         const alt = item.description ? `${item.caption}. ${item.description}` : item.caption

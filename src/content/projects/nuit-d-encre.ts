@@ -51,7 +51,7 @@ export const nuitDEncre: Project = {
   repo: "https://github.com/AlexDDevv/Nuit-d-Encre",
   demo: "https://nuitdencre.fr/",
   cover: [bilanOuverture, bilanCoupDeCoeur, bilanRecap],
-  titleFont: "garamond",
+  skin: "book",
   content: {
     fr: {
       title: "Nuit d'Encre",

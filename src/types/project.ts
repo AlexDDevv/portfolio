@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image"
-import type { ReactNode } from "react"
+import type { ComponentType, ReactNode } from "react"
 import type { Lang } from "@/content/i18n"
 
 /** Statut affiché en badge. Absent = pas de badge (ex. un poste salarié). */
@@ -38,8 +38,70 @@ export type ProjectContent = {
   cover?: { alts: CoverTriple<string>; caption: string }
 }
 
-/** Police du titre de l'étude de cas, empruntée au projet. Absente = police du site. */
-export type ProjectTitleFont = "garamond"
+/** Habillages disponibles (src/components/skins). Absent = gabarit par défaut. */
+export type ProjectSkinName = "book"
+
+/** Blocs de l'étude de cas, dans leur ordre d'affichage. Leur id sert d'ancre. */
+export type ProjectBlockId =
+  | "contexte"
+  | "probleme"
+  | "realisation"
+  | "difficultes"
+  | "resultat"
+  | "stack"
+  | "liens"
+  | "apercus"
+
+/** Un bloc de l'étude de cas. `appendix` : stack, liens, aperçus, que l'habillage peut sortir de la numérotation. */
+export type ProjectBlock = {
+  id: ProjectBlockId
+  title: string
+  content: ReactNode
+  appendix?: boolean
+}
+
+/**
+ * Habillage d'une étude de cas : il change le décor (polices, ornements,
+ * intitulés), jamais le contenu ni l'ordre des blocs. Tout champ absent garde le
+ * rendu par défaut ; un nouvel habillage ne touche donc pas `project-page.tsx`
+ * tant qu'il se contente de ces points d'accroche.
+ */
+export type ProjectSkin = {
+  /** Classe de l'<article> : variables de police, par exemple. */
+  rootClassName?: string
+  /** Titre de la page (h1), titres de blocs (h2), intertitres (h3). */
+  titleClassName?: string
+  headingClassName?: string
+  subheadingClassName?: string
+  /** Intitulés des listes « Choix techniques » et « Difficultés ». */
+  termClassName?: string
+  /** Lettrine du premier paragraphe du contexte (classes `first-letter:`). */
+  dropCapClassName?: string
+  /** Surtitre d'un bloc numéroté, à la place de « 01 ». */
+  BlockLabel?: ComponentType<SkinBlockLabelProps>
+  /** Ornement en tête de chaque bloc, purement décoratif. */
+  Ornament?: ComponentType
+  /** Sommaire des blocs numérotés, sous les liens de l'en-tête. */
+  Contents?: ComponentType<SkinContentsProps>
+  /** Rendu de la stack, à la place des étiquettes. */
+  Stack?: ComponentType<SkinStackProps>
+  /** Titres de blocs remplacés. */
+  blockTitles?: (lang: Lang) => Partial<Record<ProjectBlockId, string>>
+  /** Stack, liens et aperçus sortent de la numérotation (annexes). */
+  unnumberedAppendix?: boolean
+  /** Réécrit la légende des captures, ex. « Fig. 3 : » → « Planche III · ». */
+  formatCaption?: (caption: string, lang: Lang) => string
+}
+
+/** `index` : rang du bloc parmi les blocs numérotés, à partir de 0. */
+export type SkinBlockLabelProps = { index: number; lang: Lang }
+
+export type SkinContentsProps = {
+  blocks: { id: ProjectBlockId; title: string }[]
+  lang: Lang
+}
+
+export type SkinStackProps = { items: string[]; label: string; lang: Lang }
 
 export type Project = {
   slug: string
@@ -54,7 +116,7 @@ export type Project = {
   demo?: string
   /** Trois écrans en éventail à côté du titre, dans l'ordre du récit. */
   cover?: CoverTriple<StaticImageData>
-  titleFont?: ProjectTitleFont
+  skin?: ProjectSkinName
   content: Record<Lang, ProjectContent>
 }
 
@@ -80,11 +142,17 @@ export type GalleryProps = {
   items: GalleryItem[]
   lang: Lang
   idPrefix: string
+  /** Réécriture de la légende par l'habillage. */
+  formatCaption?: (caption: string) => string
 }
 
-export type ParagraphsProps = { items: string[] }
+export type ParagraphsProps = {
+  items: string[]
+  /** Classes du premier paragraphe seul : la lettrine d'un habillage. */
+  firstClassName?: string
+}
 
-export type LabelledListProps = { entries: LabelledEntry[] }
+export type LabelledListProps = { entries: LabelledEntry[]; termClassName?: string }
 
 /**
  * Trois écrans d'une couverture, dans l'ordre du récit : le premier part à

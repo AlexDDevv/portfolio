@@ -55,6 +55,16 @@
 }
 
 /*
+ * Habillage « livre » : `--font-eb-garamond` n'existe que sous la classe
+ * ebGaramond.variable (l'<article> de l'étude de cas). `inline` écrit la
+ * référence dans l'utilitaire au lieu de la résoudre à la racine, où elle
+ * serait vide.
+ */
+@theme inline {
+  --font-garamond: var(--font-eb-garamond), Georgia, serif;
+}
+
+/*
  * Choix du thème : sombre par défaut, clair sur choix explicite ou, sans choix,
  * selon la préférence système. `light-dark()` lit ce `color-scheme` : chaque
  * rôle n'est écrit qu'une fois, avec sa valeur claire puis sa valeur sombre.

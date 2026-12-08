@@ -146,4 +146,3 @@ export function buildProjectStructuredData(project: Project, lang: Lang) {
     ],
   }
 }
-
