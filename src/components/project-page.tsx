@@ -101,13 +101,22 @@ export function ProjectPage({ project, lang }: ProjectPageProps) {
       >
         <article aria-labelledby="project-title">
           <header className="overflow-x-clip">
-            <Container
+            {/* Avec couverture, l'en-tête sort du conteneur sur grand écran : une
+                marge alignée sur celle du conteneur, le texte, puis la couverture
+                calée contre le bord droit de l'écran, de largeur plafonnée. */}
+            <div
               className={cn(
-                "grid gap-x-12 gap-y-14 py-20 sm:py-24",
-                project.cover && "lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center"
+                "mx-auto grid w-full max-w-[1080px] gap-x-12 gap-y-14 px-6 py-20 sm:py-24",
+                project.cover &&
+                  "lg:max-w-none lg:grid-cols-[max(0rem,calc((100%+1.5rem-1080px)/2))_minmax(0,1fr)_minmax(0,min(56rem,48%))] lg:items-center lg:gap-x-0 lg:pr-0 lg:pl-6"
               )}
             >
-              <div className="grid content-start gap-6">
+              <div
+                className={cn(
+                  "grid content-start gap-6",
+                  project.cover && "lg:col-start-2 lg:pr-12"
+                )}
+              >
                 <Eyebrow>{t.caseStudy}</Eyebrow>
                 <h1
                   id="project-title"
@@ -132,7 +141,7 @@ export function ProjectPage({ project, lang }: ProjectPageProps) {
                   caption={c.cover.caption}
                 />
               ) : null}
-            </Container>
+            </div>
           </header>
 
           {blocks.map((block, i) => (
