@@ -5,7 +5,11 @@ basé à Francheville, près de Lyon : projets, études de cas, parcours et CV,
 en français et en anglais.
 
 Le design suit la maquette Claude Design « Alexis Delporte, Landing » : palette
-warm-dark, accent ambre, typographie IBM Plex.
+warm-dark, accent ambre, typographie IBM Plex. Une étude de cas peut porter un
+habillage à l'identité de son projet (Nuit d'Encre se lit comme un livre) : le
+décor change, jamais le contenu ni son ordre.
+
+Les conventions du projet sont décrites dans [`CLAUDE.md`](./CLAUDE.md).
 
 ## Stack
 
@@ -14,8 +18,8 @@ warm-dark, accent ambre, typographie IBM Plex.
 | Framework      | Next.js 15 (App Router) · React 19               |
 | Langage        | TypeScript (strict)                              |
 | Styles         | Tailwind CSS v4 (design tokens dans `globals.css`) |
-| Typographie    | IBM Plex Sans + IBM Plex Mono via `next/font`     |
-| Qualité        | ESLint (`next/core-web-vitals`) + Prettier       |
+| Typographie    | IBM Plex Sans + IBM Plex Mono via `next/font` ; EB Garamond pour l'habillage de Nuit d'Encre |
+| Qualité        | ESLint (`next/core-web-vitals`, jsx-a11y strict) + Prettier |
 | Déploiement    | Vercel                                            |
 
 ## Lancer le projet en local
@@ -62,6 +66,7 @@ src/
 │   │   └── legal-notice/        #   Mentions légales EN
 │   ├── global-not-found.tsx     # 404 commune aux deux root layouts
 │   ├── opengraph-image.tsx      # og:image (une par page, via src/lib/og.tsx)
+│   ├── llms.txt/                # Résumé du site pour les LLM
 │   └── sitemap.ts / robots.ts   # sitemap avec hreflang FR / EN
 ├── content/                     # Source unique des contenus
 │   ├── projects/*.ts            #   Une étude de cas par fichier, FR + EN
@@ -71,16 +76,17 @@ src/
 │   ├── home-page.tsx            # Gabarit de l'accueil (/ et /en)
 │   ├── project-page.tsx         # Gabarit des études de cas
 │   ├── project-card.tsx         # Carte projet (accueil, autres projets)
-│   └── ui/                      # Primitives : section, button, tag, text-link,
-│                                # status-badge, timeline, project-links,
-│                                # gallery, lang-switcher, todo
+│   ├── skins/                   # Habillages des études de cas (book : Nuit d'Encre)
+│   └── ui/                      # Briques : section, card, card-shell, button,
+│                                # text-link, arrow-list, status-badge, timeline,
+│                                # project-links, project-cover, gallery,
+│                                # lang-switcher, logo
 ├── assets/projets/              # Captures, optimisées par next/image
-└── lib/                         # site, legal, metadata, og, structured-data
+├── lib/                         # site, legal, metadata, og, structured-data,
+│                                # page-routes, fonts, theme, utils
+└── types/                       # Types par domaine, réexportés par @/types
 public/cv/                       # alexis-delporte-{fr,en}.pdf (URL stables)
 ```
-
-Les marqueurs `[À COMPLÉTER : …]` dans les contenus sont mis en évidence à
-l'écran : rien ne passe inaperçu une fois en ligne.
 
 ## Qualité vérifiée
 
