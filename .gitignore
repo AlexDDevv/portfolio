@@ -42,3 +42,4 @@ next-env.d.ts
 
 # env: on versionne l'exemple
 !.env.example
+.envrc
