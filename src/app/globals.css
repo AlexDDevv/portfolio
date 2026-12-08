@@ -41,101 +41,72 @@
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-/* Thème sombre : les valeurs de la maquette. Sert de base. */
+/*
+ * Choix du thème : sombre par défaut, clair sur choix explicite ou, sans choix,
+ * selon la préférence système. `light-dark()` lit ce `color-scheme` : chaque
+ * rôle n'est écrit qu'une fois, avec sa valeur claire puis sa valeur sombre.
+ */
 :root {
   color-scheme: dark;
-
-  --ink: #14120f;
-  --ink-alt: #17150f;
-  --surface: #1d1a15;
-  --surface-accent: #201c15;
-
-  --cream: #f2ede6;
-  --muted: #b8b0a5;
-  --subtle: #a69e93;
-  /* Éclairci depuis le #7E756A de la maquette, qui plafonnait à 4.03:1. */
-  --faint: #8a8176;
-
-  --accent: #e8a34a;
-  --accent-hover: #f5c179;
-  --error: #f5c179;
-  --sage: #8fb08a;
-
-  --line: #221e19;
-  --line-strong: #2c2721;
-  --line-input: #3a342c;
-  --line-hover: #4a4237;
-
-  /* Sur fond sombre, une ombre ne se voit pas : les bordures portent le relief. */
-  --card-shadow: 0 0 0 0 transparent;
-  --card-shadow-raised: 0 0 0 0 transparent;
 }
-
-/*
- * Thème clair : papier chaud, cartes blanches, accents assombris.
- * Chaque valeur a été retenue comme la plus proche de la maquette qui tienne
- * le 4.5:1 sur les quatre fonds (et 3:1 pour les bordures de champ, WCAG 1.4.11).
- */
 
 :root[data-theme="light"] {
   color-scheme: light;
-
-  --ink: #f7f4ed;
-  --ink-alt: #efebe0;
-  --surface: #ffffff;
-  --surface-accent: #fdf5e7;
-
-  --cream: #1a1713;
-  --muted: #544c42;
-  --subtle: #6b6257;
-  --faint: #6b6357;
-
-  --accent: #8a5a0b;
-  --accent-hover: #6b4508;
-  --error: #9a3412;
-  --sage: #3e6b47;
-
-  --line: #e4dfd2;
-  --line-strong: #d8d2c4;
-  --line-input: #948c7e;
-  --line-hover: #7d7566;
-
-  --card-shadow: 0 1px 2px rgb(26 23 19 / 0.04), 0 4px 10px -2px rgb(26 23 19 / 0.05);
-  --card-shadow-raised: 0 2px 4px rgb(26 23 19 / 0.05), 0 10px 24px -6px rgb(26 23 19 / 0.09);
 }
 
-/* Sans choix explicite, on suit la préférence système. */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     color-scheme: light;
-
-    --ink: #f7f4ed;
-    --ink-alt: #efebe0;
-    --surface: #ffffff;
-    --surface-accent: #fdf5e7;
-
-    --cream: #1a1713;
-    --muted: #544c42;
-    --subtle: #6b6257;
-    --faint: #6b6357;
-
-    --accent: #8a5a0b;
-    --accent-hover: #6b4508;
-    --error: #9a3412;
-    --sage: #3e6b47;
-
-    --line: #e4dfd2;
-    --line-strong: #d8d2c4;
-    --line-input: #948c7e;
-    --line-hover: #7d7566;
-
-    --card-shadow: 0 1px 2px rgb(26 23 19 / 0.04), 0 4px 10px -2px rgb(26 23 19 / 0.05);
-    --card-shadow-raised: 0 2px 4px rgb(26 23 19 / 0.05), 0 10px 24px -6px rgb(26 23 19 / 0.09);
   }
+}
+
+/*
+ * Valeurs sombres : celles de la maquette. Valeurs claires : papier chaud,
+ * cartes blanches, accents assombris ; chacune est la plus proche de la
+ * maquette qui tienne le 4.5:1 sur les quatre fonds (3:1 pour les bordures de
+ * champ, WCAG 1.4.11).
+ */
+:root {
+  --ink: light-dark(#f7f4ed, #14120f);
+  --ink-alt: light-dark(#efebe0, #17150f);
+  --surface: light-dark(#ffffff, #1d1a15);
+  --surface-accent: light-dark(#fdf5e7, #201c15);
+
+  --cream: light-dark(#1a1713, #f2ede6);
+  --muted: light-dark(#544c42, #b8b0a5);
+  --subtle: light-dark(#6b6257, #a69e93);
+  /* Sombre éclairci depuis le #7E756A de la maquette, qui plafonnait à 4.03:1. */
+  --faint: light-dark(#6b6357, #8a8176);
+
+  --accent: light-dark(#8a5a0b, #e8a34a);
+  --accent-hover: light-dark(#6b4508, #f5c179);
+  --error: light-dark(#9a3412, #f5c179);
+  --sage: light-dark(#3e6b47, #8fb08a);
+
+  --line: light-dark(#e4dfd2, #221e19);
+  --line-strong: light-dark(#d8d2c4, #2c2721);
+  --line-input: light-dark(#948c7e, #3a342c);
+  --line-hover: light-dark(#7d7566, #4a4237);
+
+  /* Sur fond sombre, une ombre ne se voit pas : les bordures portent le relief. */
+  --card-shadow:
+    0 1px 2px light-dark(rgb(26 23 19 / 0.04), transparent),
+    0 4px 10px -2px light-dark(rgb(26 23 19 / 0.05), transparent);
+  --card-shadow-raised:
+    0 2px 4px light-dark(rgb(26 23 19 / 0.05), transparent),
+    0 10px 24px -6px light-dark(rgb(26 23 19 / 0.09), transparent);
 }
 
 html {
   scroll-behavior: smooth;
+  /* L'en-tête collant passe sur deux lignes en mobile : les ancres ne doivent pas glisser dessous. */
+  scroll-padding-top: 6rem;
+}
+
+@media (min-width: 640px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
 }
 
 /* Agrandissement d'une capture (popover de la galerie) : la page derrière ne défile plus. */
@@ -160,11 +131,6 @@ body {
   border-radius: 4px;
 }
 
-/* Compense le header sticky quand on arrive sur une ancre. */
-:where(section[id]) {
-  scroll-margin-top: 72px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -175,16 +141,5 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-/* L'en-tête collant passe sur deux lignes en mobile : les ancres ne doivent pas glisser dessous. */
-html {
-  scroll-padding-top: 6rem;
-}
-
-@media (min-width: 640px) {
-  html {
-    scroll-padding-top: 4.5rem;
   }
 }
