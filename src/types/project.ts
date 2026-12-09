@@ -39,7 +39,7 @@ export type ProjectContent = {
 }
 
 /** Habillages disponibles (src/components/skins). Absent = gabarit par défaut. */
-export type ProjectSkinName = "book"
+export type ProjectSkinName = "book" | "hud"
 
 /** Blocs de l'étude de cas, dans leur ordre d'affichage. Leur id sert d'ancre. */
 export type ProjectBlockId =

@@ -26,6 +26,7 @@ export const gameHub: Project = {
   // Dépôt encore privé : le lien Code apparaîtra à la publication.
   repo: "",
   demo: "",
+  skin: "hud",
   content: {
     fr: {
       title: "Game Hub",

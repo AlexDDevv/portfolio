@@ -11,7 +11,7 @@ const twMerge = extendTailwindMerge({
     theme: {
       text: ["tag", "meta", "body-sm", "body", "body-lg", "reading", "heading-sm", "card-title"],
       tracking: ["mono", "label"],
-      font: ["sans", "mono", "garamond"],
+      font: ["sans", "mono", "garamond", "chakra"],
     },
     classGroups: {
       "font-size": [

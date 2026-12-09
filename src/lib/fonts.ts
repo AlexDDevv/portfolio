@@ -1,4 +1,4 @@
-import { EB_Garamond } from "next/font/google"
+import { Chakra_Petch, EB_Garamond } from "next/font/google"
 
 /**
  * EB Garamond, la police des titres de Nuit d'Encre : couverture et habillage
@@ -13,4 +13,17 @@ export const ebGaramond = EB_Garamond({
   display: "swap",
   preload: false,
   variable: "--font-eb-garamond",
+})
+
+/**
+ * Chakra Petch, la police des titres de Game Hub : habillage « HUD » de son
+ * étude de cas. Sans préchargement, comme EB Garamond. `variable` expose
+ * `--font-chakra-petch`, lu par l'utilitaire `font-chakra` (globals.css).
+ */
+export const chakraPetch = Chakra_Petch({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  display: "swap",
+  preload: false,
+  variable: "--font-chakra-petch",
 })

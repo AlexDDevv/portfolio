@@ -62,6 +62,7 @@
  */
 @theme inline {
   --font-garamond: var(--font-eb-garamond), Georgia, serif;
+  --font-chakra: var(--font-chakra-petch), ui-sans-serif, sans-serif;
 }
 
 /*
