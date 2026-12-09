@@ -47,21 +47,25 @@ function Gamepad() {
   return (
     <div aria-hidden="true" className="text-accent flex justify-center pt-12 sm:pt-16">
       <svg
-        viewBox="0 0 56 32"
-        width="56"
-        height="32"
+        viewBox="0 0 64 36"
+        width="64"
+        height="36"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.25"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="M28 10V7c0-3 3-5 7-5h6" />
-        <rect x="3" y="10" width="50" height="20" rx="2.5" />
-        <path d="M11.5 15.5h3v3h3v3h-3v3h-3v-3h-3v-3h3z" />
-        <path d="M22.5 22.5h3M30.5 22.5h3" />
-        <circle cx="40" cy="22" r="2.4" />
-        <circle cx="46.5" cy="22" r="2.4" />
+        <path d="M32 10V7c0-3 3-5 7-5h7" />
+        <rect x="2" y="10" width="60" height="24" rx="2.5" />
+        <rect x="5" y="13" width="54" height="18" rx="1.2" />
+        <path d="M12.5 17.5h3v3h3v3h-3v3h-3v-3h-3v-3h3z" />
+        <rect x="23" y="15" width="18" height="14" rx="1" />
+        <path d="M25.5 18h13M25.5 20.5h13" />
+        <rect x="25" y="23.5" width="6" height="2.6" rx="1.3" />
+        <rect x="33" y="23.5" width="6" height="2.6" rx="1.3" />
+        <circle cx="47" cy="23" r="2.6" />
+        <circle cx="54" cy="23" r="2.6" />
       </svg>
     </div>
   )
