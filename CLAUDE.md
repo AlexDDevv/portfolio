@@ -63,6 +63,7 @@ Une étude de cas peut porter l'identité de son projet : c'est un **habillage**
 - **Ornements décoratifs** : `aria-hidden`, dessinés en SVG au trait (`stroke="currentColor"`) plutôt qu'en caractère Unicode : un glyphe absent de la police est remplacé par celui d'une autre (le fleuron ❦ rendu en « pomme »).
 - **Libellés de l'habillage** dans `ui[lang].<habillage>` (ex. `ui.fr.book`), jamais en dur dans `skins/`.
 - **Habillage « livre »** (`book`, Nuit d'Encre) : titres en EB Garamond, surtitres « Chapitre I », lettrine sur le contexte, intitulés en petites capitales, étagère de livres en tête de chaque bloc, sommaire sous l'en-tête, stack en colophon, captures en « Planche III · ». Stack, liens et aperçus sortent de la numérotation (`unnumberedAppendix`) et du sommaire.
+- **Habillage « HUD »** (`hud`, Game Hub) : titres en capitales Chakra Petch, rangs `[01]` comme la barre latérale du hub, losange du logo entre les blocs, sommaire en menu (`// Sommaire`), stack en « Équipement » (une case par technologie), captures en « Capture 01 // ». Mêmes annexes hors numérotation que le livre.
 - **Police d'un habillage** : chargée par `next/font` sans préchargement (`preload: false`) avec une `variable`, posée sur l'`<article>` par `rootClassName`. L'utilitaire de police se déclare dans `@theme inline` (`--font-garamond`) : un `@theme` simple résoudrait `var()` à la racine, où la variable n'existe pas, et le titre retomberait en IBM Plex.
 
 ### Styling
@@ -71,7 +72,7 @@ Une étude de cas peut porter l'identité de son projet : c'est un **habillage**
 - **Thème clair / sombre** : chaque valeur écrite une seule fois avec `light-dark()` dans `:root`. Le choix explicite est posé en `data-theme` sur `<html>` par `lib/theme.ts`, dont le script s'exécute avant le premier rendu pour éviter un éclair sombre.
 - **Échelle typographique nommée** : tailles `text-tag`, `text-meta`, `text-body-sm`, `text-body`, `text-body-lg`, `text-reading`, `text-heading-sm`, `text-card-title` ; rôles de titre `heading-display`, `-page`, `-article`, `-section`, `-block`, `-sub`, `text-lead`. Pas de `text-[Npx]` au cas par cas, sauf dans un habillage, où la police impose sa propre taille.
 - **`cn()`** (`lib/utils.ts`, clsx + tailwind-merge) pour toute classe conditionnelle ou fusionnée : la classe passée par l'appelant remplace celle du composant. Un token ou utilitaire ajouté dans `globals.css` (taille, approche, police) doit être déclaré dans `extendTailwindMerge`, sinon tailwind-merge le prend pour une couleur et supprime sa voisine.
-- **Polices** : IBM Plex Sans et Mono pour tout le site ; EB Garamond réservée à Nuit d'Encre (couverture et habillage).
+- **Polices** : IBM Plex Sans et Mono pour tout le site ; EB Garamond réservée à Nuit d'Encre (couverture et habillage), Chakra Petch à Game Hub (habillage). Chaque police d'habillage est déclarée dans `lib/fonts.ts`, dans `@theme inline` (`--font-garamond`, `--font-chakra`) et dans `extendTailwindMerge`.
 
 ### Accessibilité
 
