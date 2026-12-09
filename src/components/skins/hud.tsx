@@ -42,29 +42,26 @@ function RankLabel({ index }: SkinBlockLabelProps) {
   )
 }
 
-/** Une manette au trait, comme l'étagère de livres de Nuit d'Encre. */
+/** Une manette rétro au trait, comme l'étagère de livres de Nuit d'Encre. */
 function Gamepad() {
   return (
     <div aria-hidden="true" className="text-accent flex justify-center pt-12 sm:pt-16">
       <svg
-        viewBox="0 0 48 28"
-        width="48"
-        height="28"
+        viewBox="0 0 56 32"
+        width="56"
+        height="32"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.25"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="M14 5h20c4.6 0 7.7 2.2 9.3 6.2l2.4 8.4c1 3.6-1.6 6.4-4.6 5.6-2-.6-3.4-2.4-4.8-4.2-.9-1.2-1.9-1.7-3.3-1.7H15c-1.4 0-2.4.5-3.3 1.7-1.4 1.8-2.8 3.6-4.8 4.2-3 .8-5.6-2-4.6-5.6l2.4-8.4C6.3 7.2 9.4 5 14 5z" />
-        <path d="M9.5 11.5h5M12 9v5" />
-        <circle cx="35.5" cy="9.6" r="0.9" />
-        <circle cx="38" cy="12" r="0.9" />
-        <circle cx="35.5" cy="14.4" r="0.9" />
-        <circle cx="33" cy="12" r="0.9" />
-        <circle cx="19" cy="16" r="2" />
-        <circle cx="29" cy="16" r="2" />
-        <path d="M21.8 9.5h1.6M24.6 9.5h1.6" />
+        <path d="M28 10V7c0-3 3-5 7-5h6" />
+        <rect x="3" y="10" width="50" height="20" rx="2.5" />
+        <path d="M11.5 15.5h3v3h3v3h-3v3h-3v-3h-3v-3h3z" />
+        <path d="M22.5 22.5h3M30.5 22.5h3" />
+        <circle cx="40" cy="22" r="2.4" />
+        <circle cx="46.5" cy="22" r="2.4" />
       </svg>
     </div>
   )
